@@ -70,7 +70,7 @@ nav a[aria-current]{background:#fff;color:#660033;border-radius:8px;padding:10px
 footer{background:var(--red);color:#fff}
 </style>
 <section class="band" id="phrase">
-<nav aria-label="메뉴"><a href="#phrase" id="tp">프레이즈 가이드</a><a href="#lab" id="tl">패턴 실험실</a><a href="#share" id="ts">고수신가요?</a><a href="https://www.youtube.com/playlist?list=PLgpHtOHbO0puAdxl-lQ3DCIdAZm-dI9Hd" target="_blank" rel="noopener">트리플크라운 동작 영상 모음</a></nav>
+<nav aria-label="메뉴"><a href="#phrase" id="tp">프레이즈 가이드</a><a href="#lab" id="tl">패턴 실험실</a><a href="#share" id="ts">패턴 공유하기</a><a href="https://www.youtube.com/playlist?list=PLgpHtOHbO0puAdxl-lQ3DCIdAZm-dI9Hd" target="_blank" rel="noopener">트리플크라운 동작 영상 모음</a></nav>
 <h1 id="h">초보 린디하퍼를 위한 프레이즈 가이드</h1>
 <p id="sub">4프레이즈를 채워봅시다</p>
 <div id="desk"><div id="board">
@@ -387,7 +387,7 @@ function plist(){const c=at(),l=list();$('no').textContent=c<0?'':`${c+1}번 패
   return`<li><button data-pk="${i}" aria-pressed="${i==c}"><b>${i+1}</b><span class="s" aria-hidden="true">${a.map(m=>`<i style="flex:${m.n};background:${m.col}"></i>`).join('')}</span><span>${t.map(m=>m.nm+(m.x>1?` ×${m.x}`:'')).join(' → ')}</span>${x.nick?`<small>${esc(x.nick)} 님${x.club?` (${esc(x.club)})`:''}</small>`:''}</button></li>`}).join('')}
 function pick(i){const x=list()[i],on=run?.kind=='phrase';if(!x)return;stop();if(x.d){st.by=x;st.seq=x.d.map(guest)}else{st.by=null;st.seq=[...x.q]}counts();sel=-1;hist=[];st.p=st.seq.find(i=>by[i])||st.p;st.t=0;pattern();phrase();if(on)start('phrase')}
 function credit(){const b=st.mode=='phrase'&&st.by;$('by').hidden=!b;if(b)$('by').innerHTML=`<b>${esc(b.nick)} 님${b.club?` (${esc(b.club)})`:''}</b>이 공유해 주신 패턴입니다.${b.memo?`<br><span class="small">${esc(b.memo)}</span>`:''}`}
-const TX={phrase:['초보 린디하퍼를 위한 프레이즈 가이드','4프레이즈를 채워봅시다'],lab:['패턴 실험실','동작을 자유롭게 넣어 나만의 패턴을 만들고, 옆의 영상을 보며 반주에 맞춰 연습해 보세요.'],share:['고수신가요?','즐겨 추는 패턴으로 32박을 채워 보내 주세요. 확인한 뒤 닉네임과 함께 사이트에 소개할게요.']},wide=matchMedia('(min-width:901px)');
+const TX={phrase:['초보 린디하퍼를 위한 프레이즈 가이드','4프레이즈를 채워봅시다'],lab:['패턴 실험실','동작을 자유롭게 넣어 나만의 패턴을 만들고, 옆의 영상을 보며 반주에 맞춰 연습해 보세요.'],share:['패턴 공유하기','즐겨 추는 패턴으로 32박을 채워 보내 주세요. 확인한 뒤 닉네임과 함께 사이트에 소개할게요.']},wide=matchMedia('(min-width:901px)');
 // 넓은 화면의 가이드: 왼쪽에 순서와 설명, 오른쪽에 영상
 function place(){const g=st.mode=='phrase'&&wide.matches;if(g)$('board').append($('ttl'),$('desc'));else{$('info').prepend($('ttl'));$('info').append($('desc'))}}
 wide.onchange=place;
