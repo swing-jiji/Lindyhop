@@ -481,4 +481,38 @@ $('sx').onclick=async()=>{const t=`${$('sn').value.trim()} / ${$('sc').value.tri
 $('sa').onclick=()=>{$('sok').hidden=true;$('sf').hidden=false;scrollTo(0,0)};
 if(ENDPOINT)fetch(ENDPOINT).then(x=>x.json()).then(a=>{shared=(a.items||[]).filter(x=>x&&x.nick&&okSeq(x.d)).map(x=>({nick:String(x.nick).slice(0,20),club:String(x.club||'').slice(0,30),memo:String(x.memo||'').slice(0,200),d:x.d})).reverse();
  if(st.by&&!shared.some(x=>same(x,st.by))){if(st.mode=='phrase')pick(0);else{st.by=null;st.seqs.phrase=[...BASIC];save()}}else if(st.mode=='phrase'&&!run)phrase()}).catch(()=>{});
+
+// ===== 동작 모아보기 탭 시작 =====
+{
+TX.moves=['동작 모아보기','동작을 누르면 영상과 카운트별 설명이 나와요.']; // 제목과 안내 문구
+$('ts').insertAdjacentHTML('afterend','<a href="#moves" id="tm">동작 모아보기</a>');
+$('board').insertAdjacentHTML('afterbegin','<div id="mv" hidden></div>');
+$('info').insertAdjacentHTML('afterbegin','<button id="bk">↑ 동작 목록으로</button>');
+document.head.insertAdjacentHTML('beforeend',`<style>
+#desk.moves>#board>:not(#mv),#desc[hidden],#mv[hidden]{display:none!important}#bk{display:none;align-self:start}
+#mv section+section{margin-top:26px}#board #mv h3{margin:0 0 10px}#mv h3 small{font:400 15px "Noto Sans KR",sans-serif;color:var(--sub)}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}.ms button{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:2px 12px;align-content:start;text-align:left;padding:12px 14px 12px 10px;line-height:1.45}
+.ms s{grid-row:1/3;border-radius:4px}.ms b{font-size:17px}.ms em{font-style:normal;font-size:14px;color:var(--sub);white-space:nowrap}.ms span{grid-column:2/4;font-size:14px;color:var(--sub)}
+.ms button[aria-pressed=true]{background:var(--soft);color:inherit;font-weight:400;box-shadow:inset 0 0 0 3px var(--hot)}
+@media(max-width:900px){.moves #bk{display:block}}
+@media(min-width:901px){#desk.moves>#info{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;border-left:0}#desk.moves>#board{border-right:1px solid var(--line)}#desk.moves #vbox{position:static;padding-top:0}}
+</style>`);
+// 동작별 한 줄 설명
+const DS={swingout:'만나서 함께 돌고 다시 멀어지는 린디합의 대표 동작이에요.',circle:'붙은 채로 함께 한 바퀴 도는 동작이에요.',basic6:'락스텝 하나와 트리플 두 번으로 된 기본 리듬이에요.',basic8:'트리플 사이에 두 걸음이 들어가는 기본 리듬이에요.',sidepass:'팔로워가 리더의 옆을 지나 자리를 바꿔요.',underarm:'팔로워가 들린 손 아래로 돌며 지나가요.',tuck:'서로 누른 힘으로 팔로워가 돌며 나가요.',sugar:'앞에서 만나 서로 누른 뒤 제자리로 돌아가요.',soout:'나가면서 팔로워가 오른쪽으로 도는 스윙아웃이에요.',soin:'나가면서 팔로워가 왼쪽으로 도는 스윙아웃이에요.',sofree:'나갈 때 손을 놓고 팔로워가 혼자 도는 스윙아웃이에요.',texas:'등 뒤에서 손을 바꿔 잡고 돌려 내보내는 스윙아웃이에요.',sidech:'나란히 서서 함께 차는 찰스턴이에요.',tandem:'앞뒤로 서서 같은 발로 차는 찰스턴이에요.'};
+function moves(){const card=(a,on,col,nm,n,ds)=>`<button ${a} aria-pressed="${on}"><s style="background:${col}"></s><b>${nm}</b><em>${n}</em>${ds?`<span>${ds}</span>`:''}</button>`,tri=extra?.id==CV.triple;
+ $('mv').innerHTML=GR.slice(1).map(([g,t])=>{const l=P.filter(p=>p.g==g),c=l.map(p=>card(`data-vid="${p.id}"`,!tri&&p.id==st.p,p.col,p.nm+(p.al?` (${p.al})`:''),p.n+'카운트',(p.ds||DS[p.id]||'')+(vsrc(p)?'':' 연결된 영상은 아직 없어요.')));if(g=='base')c.unshift(card('data-cv="triple"',tri,'#7a6a70','트리플 스텝(바운스)','기본기','모든 동작의 바탕이 되는 리듬과 바운스예요.'));
+  return c.length?`<section><h3>${t} <small>${c.length}개</small></h3><div class="ms">${c.join('')}</div></section>`:''}).join('')}
+$('bk').onclick=()=>$('desk').scrollIntoView();
+const mode0=mode,phrase0=phrase,pattern0=pattern;
+phrase=function(){if(st.mode=='moves')moves();phrase0()};
+pattern=function(){$('desc').hidden=false;pattern0()};
+mode=function(m){if(location.hash=='#moves')m='moves';const on=m=='moves';$('desk').classList.toggle('moves',on);$('mv').hidden=!on;$('tm').toggleAttribute('aria-current',on);mode0(m)};
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d||st.mode!='moves')return;
+ if(d.cv){$('ttl').innerHTML='<h3>트리플 스텝(바운스)</h3><p>두 박 동안 세 번 디디는 스텝이에요. 길고 짧고 길게, 스윙 리듬 그대로 밟아요.</p>';$('desc').hidden=true;moves()}
+ else if(d.vid){if($('desc').hidden)pattern();moves()}});
+if(location.hash=='#moves')mode('moves');
+}
+// ===== 동작 모아보기 탭 끝 =====
+ 
+
 }</script></body></html>
