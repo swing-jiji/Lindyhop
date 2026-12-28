@@ -67,7 +67,7 @@ footer{background:var(--red);color:#fff}footer button,#inl{background:#fff;color
 <div id="vbox"><div id="scr"><div id="yt"></div><div id="cover"></div></div>
 <div class="row" style="justify-content:space-between"><span id="vt"></span><a id="vid" target="_blank" rel="noopener">유튜브에서 열기</a></div>
 <div class="row" id="rates" role="group" aria-label="영상 속도"></div>
-<div class="row"><button id="la">여기부터</button><label for="ta"><input id="ta" inputmode="text" placeholder="0:42" aria-label="반복 시작 시간"></label><button id="lb">여기까지</button><label for="tb"><input id="tb" inputmode="text" placeholder="0:50" aria-label="반복 끝 시간"></label><button id="lp" aria-pressed="false">구간 반복</button><button id="lc">지우기</button></div>
+<div class="row"><button id="la">여기부터</button><label for="ta"><input id="ta" inputmode="text" placeholder="0:42" aria-label="반복 시작 시간"></label><button id="lb">여기까지</button><label for="tb"><input id="tb" inputmode="text" placeholder="0:50" aria-label="반복 끝 시간"></label><button id="lp" aria-pressed="false">구간 반복</button><button id="lc">처음 구간으로</button></div>
 <p id="lm" class="small" aria-live="polite"></p></div>
 <details id="vd"><summary>이 패턴의 영상 링크 정하기</summary><form id="vf"><label for="vu">유튜브 주소</label><input id="vu" type="url" inputmode="url" placeholder="https://youtu.be/..."><label for="vn">메모 (선택)</label><input id="vn" maxlength="60" placeholder="예: 느린 설명, 2분부터"><div class="row"><button class="go">저장</button><button type="button" id="vx">처음 링크로</button></div><p id="vm" class="small" aria-live="polite"></p></form></details>
 <div id="strip"></div><div id="now"></div>
@@ -194,7 +194,7 @@ const by=Object.fromEntries(P.map(p=>[p.id,p]));
 // ---- 상태 ----
 const st={p:'sidepass',t:0,snd:true,seq:['sidepass','underarm','sidepass','tuck','swingout'],len:32,brk:false,bpm2:120,g:innerWidth>900?'all':'base',ns:{},vids:{},loops:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lindy')||'{}'))}catch{}
-const fixSt=()=>{for(const k of['ns','vids','loops'])if(!st[k]||typeof st[k]!='object')st[k]={};st.len=32;if(!by[st.p])st.p='swingout';st.seq=st.seq.filter(i=>by[i]||i=='hold');for(const p of P)if(p.flex&&[6,8,10,12].includes(st.ns[p.id]))p.n=st.ns[p.id]};fixSt();
+const fixSt=()=>{for(const k of['ns','vids','loops'])if(!st[k]||typeof st[k]!='object')st[k]={};st.len=32;for(const k in st.loops){const l=st.loops[k];if(!l||l.a==null&&l.b==null&&!l.on)delete st.loops[k]}if(!by[st.p])st.p='swingout';st.seq=st.seq.filter(i=>by[i]||i=='hold');for(const p of P)if(p.flex&&[6,8,10,12].includes(st.ns[p.id]))p.n=st.ns[p.id]};fixSt();
 const save=()=>{try{localStorage.setItem('lindy',JSON.stringify({...st,t:0}))}catch{}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
@@ -202,7 +202,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let vids=st.vids;
 const BASE={};
 const okUrl=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/^((www|m|music)\.)?youtube\.com$|^youtu\.be$/.test(x.hostname)&&(x.pathname.length>1)?x.href:''}catch{return''}};
-const vurl=p=>okUrl(vids[p.id]?.url)||(p.v?yt(p.v):'https://www.youtube.com/results?search_query='+encodeURIComponent('린디합 '+p.nm));
+const vurl=p=>okUrl(vids[p.id]?.url)||(p.v?yt(p.v)+(DEF[p.v]?'&t='+parse(DEF[p.v][0])+'s':''):'https://www.youtube.com/results?search_query='+encodeURIComponent('린디합 '+p.nm));
 const vidOf=u=>{const x=okUrl(u);if(!x)return'';const y=new URL(x),m=(y.searchParams.get('v')||y.pathname.match(/(?:^\/|\/(?:shorts|embed|live)\/)([\w-]{11})$/)?.[1]||'');return/^[\w-]{11}$/.test(m)?m:''};
 let extra=null; // 패턴이 아닌 영상 {id,title}
 function video(fill){const p=by[st.p],v=okUrl(vids[p.id]?.url)&&vids[p.id];$('vid').href=vurl(p);$('vid').textContent=v||p.v?'유튜브에서 열기':'유튜브에서 찾기';extra=null;sync();
@@ -210,7 +210,14 @@ function video(fill){const p=by[st.p],v=okUrl(vids[p.id]?.url)&&vids[p.id];$('vi
 
 // ---- 유튜브 플레이어: 속도와 구간 반복은 영상별로 기억 ----
 let yp=null,ready=false,cur='',want=false,rate=1,timer;
-const L=()=>st.loops[cur]||={a:null,b:null,on:false},tm=t=>t==null?'':`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}${t%1>=.05?'.'+Math.floor(t%1*10+1e-6):''}`;
+// 영상별 기본 반복 구간. 직접 바꾼 구간(st.loops)이 있으면 그쪽을 먼저 씀
+const DEF={'B8_zhldNvpA':['7:50','8:20'], 'DOoDLffgomg':['5:22','5:51'], 'Br8ZReAgcL0':['0:22','4:17'], 'HMHr6lPH1eY':['4:46','5:15'],
+'7BpyrLWTsYM':['5:59','6:28'], 'mvolWP_nlGk':['6:14','6:39'], 'oMWmRNvQ1BU':['0:26','4:52'], 'BCpX2Ib6_MY':['4:14','4:43'],
+'XYp-LCnqPWs':['6:14','6:43'], 'OacIISOT4hc':['3:52','4:19'], 'rAnoZqTRIe0':['4:54','5:20'], 'Gwd7m3fsKEY':['1:53','2:22'],
+'o5je2IzQ2Vs':['4:25','4:55'], 'JWACUfASyZo':['5:09','5:38'], 'vcXoAZCOW2Q':['3:21','3:50'], '-0eJYdKI68M':['4:03','4:31'],
+'rLsZhi6C1Wk':['3:53','4:21'], 'rLUkb32R0gc':['5:40','6:08'], 'vOHsE275QCQ':['4:11','4:39'], '4gMdF0TcFZM':['4:02','4:31'],
+'TFFpMDBryC8':['5:02','5:34'], '61QgSRU2XQA':['5:00','5:29'], '0EOkby2B7NY':['4:54','5:23'], 'rhwSgEeipSc':['6:41','7:11']};
+const mk=()=>{const d=DEF[cur];return d?{a:parse(d[0]),b:parse(d[1]),on:true}:{a:null,b:null,on:false}},L=()=>st.loops[cur]||mk(),own=()=>st.loops[cur]||=mk(),tm=t=>t==null?'':`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}${t%1>=.05?'.'+Math.floor(t%1*10+1e-6):''}`;
 const parse=x=>{x=x.trim();if(!x)return null;if(!/^(\d+:){0,2}\d+(\.\d+)?$/.test(x))return NaN;return x.split(':').reduce((a,b)=>a*60+ +b,0)};
 const cover=h=>{$('cover').hidden=!h;$('cover').innerHTML=h||''},lm=t=>$('lm').textContent=t||'';
 function target(){if(extra)return extra;const p=by[st.p],u=vids[p.id]?.url;return{id:u?vidOf(u):p.v,title:p.nm,note:vids[p.id]?.note,p}}
@@ -238,10 +245,10 @@ setInterval(()=>{if(!ready||!cur||!L().on)return;const l=L(),t=yp.getCurrentTime
 const here=()=>ready?Math.round(yp.getCurrentTime()*10)/10:0;
 function setL(k,v){const l=L(),n={...l,[k]:v};if(n.a!=null&&n.b!=null&&n.b<=n.a){loopUi();return lm('끝 시간이 시작 시간보다 뒤여야 해요.')}
  st.loops[cur]=n;if(k=='b'&&v!=null)n.on=true;save();loopUi();lm(n.on&&n.b!=null?`${tm(n.a||0)}부터 ${tm(n.b)}까지 반복해요.`:'')}
-$('la').onclick=()=>{const t=here(),l=L();if(l.b!=null&&l.b<=t)l.b=null;setL('a',t)};$('lb').onclick=()=>setL('b',here());
+$('la').onclick=()=>{const t=here(),l=own();if(l.b!=null&&l.b<=t)l.b=null;setL('a',t)};$('lb').onclick=()=>setL('b',here());
 for(const[i,k]of[['ta','a'],['tb','b']])$(i).onchange=e=>{const v=parse(e.target.value);if(Number.isNaN(v)){loopUi();return lm('시간은 0:42처럼 적어 주세요.')}setL(k,v)};
-$('lp').onclick=()=>{const l=L();l.on=!l.on;save();loopUi();if(l.on&&ready)yp.seekTo(l.a||0,true);lm(l.on?(l.b!=null?`${tm(l.a||0)}부터 ${tm(l.b)}까지 반복해요.`:'끝 시간을 정하지 않아 영상 끝까지 반복해요.'):'')};
-$('lc').onclick=()=>{delete st.loops[cur];save();loopUi();lm()};
+$('lp').onclick=()=>{const l=own();l.on=!l.on;save();loopUi();if(l.on&&ready)yp.seekTo(l.a||0,true);lm(l.on?(l.b!=null?`${tm(l.a||0)}부터 ${tm(l.b)}까지 반복해요.`:'끝 시간을 정하지 않아 영상 끝까지 반복해요.'):'')};
+$('lc').onclick=()=>{delete st.loops[cur];save();loopUi();lm();const l=L();if(l.on&&ready)yp.seekTo(l.a||0,true)};
 document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
  if(d.r){rate=+d.r;if(ready)yp.setPlaybackRate(rate);loopUi()}
  else if(d.sk){if(ready)yp.seekTo(Math.max(0,yp.getCurrentTime()+ +d.sk),true)}
