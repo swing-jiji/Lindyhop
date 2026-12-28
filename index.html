@@ -236,9 +236,21 @@ P.sort((a,b)=>GR.findIndex(g=>g[0]==a.g)-GR.findIndex(g=>g[0]==b.g));
 const steps=p=>p.S||(p.cus||p.guest?[]:p.n==6?S6:p.n==8?S8:[]);
 const ro=x=>POS[x]+(x=='open'||x=='tandem'?'으로':'로');
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
+// ---- 기본 패턴 ---- 앞에서부터 1번. 한 줄의 카운트 합은 32. 맨 앞 패턴이 처음 온 사람에게 보임
+// 출처가 있으면 {q:[동작들], src:'출처', memo:'덧붙이는 말'} 로 적음
+const EX=[
+{q:['swingout','swingout','swingout','circle'],src:'캘리포니아 루틴',memo:'리듬 핫 샷츠가 정리한 버전의 첫 번째 프레이즈예요.'},
+{q:['swingout','swingout','circle','tuck','hold'],src:'프랭키 매닝 〈린디 코러스〉',memo:'메인 1~4번째 에잇이에요. 원래의 턱 앤 더블 턴은 턱턴과 2박 채우기로 바꿨어요.'},
+{q:['sidech','sidech','sidech','texas'],src:'프랭키 매닝 〈린디 코러스〉',memo:'메인 5~8번째 에잇이에요.'},
+['sidepass','underarm','sidepass','tuck','swingout'],
+['circle','sidech','sidech','swingout'],
+['basic6','tuck','sidepass','underarm','tuck','hold'],
+['sugar','sidepass','underarm','tuck','soin'],
+['basic8','circle','soout','texas']
+].map(x=>Array.isArray(x)?{q:x}:x);
 // ---- 상태 ----
 const okUrl=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/^((www|m|music)\.)?youtube\.com$|^youtu\.be$/.test(x.hostname)&&(x.pathname.length>1)?x.href:''}catch{return''}};
-const st={p:'swingout',t:0,snd:true,seq:['swingout','swingout','circle','swingout'],len:32,brk:false,mel:true,mode:'phrase',seqs:null,by:null,me:{n:'',c:''},bpm2:120,g:innerWidth>900?'all':'base',ns:{},vids:{},loops:{},cus:{}};
+const st={p:'swingout',t:0,snd:true,seq:[...EX[0].q],len:32,brk:false,mel:true,mode:'phrase',seqs:null,by:null,me:{n:'',c:''},bpm2:120,g:innerWidth>900?'all':'base',ns:{},vids:{},loops:{},cus:{}};
 const BASIC=[...st.seq];
 try{const o=JSON.parse(localStorage.getItem('lindy')||'null');if(o){Object.assign(st,o);
  if(!o.seqs){const sh=o.mode=='share';st.seqs={lab:sh?o.alt:o.seq,share:(sh?o.seq:o.alt)||[]};st.seq=[...BASIC];st.mode='phrase';st.by=null;delete st.alt}}}catch{}
@@ -394,19 +406,19 @@ document.addEventListener('visibilitychange',()=>document.hidden&&run&&stop());
 // ---- 프레이즈 연습기 ----
 let sel=-1,hist=[];
 const HOLD={nm:'2박 채우기',n:2,col:'#5d4a48'},mv=i=>by[i]||HOLD,sum=()=>st.seq.reduce((a,i)=>a+mv(i).n,0);
-const EX=[['swingout','swingout','swingout', 'circle'],['sidepass','underarm','sidepass','tuck','swingout'],['circle','sidech','sidech','swingout'],['basic6','tuck','sidepass','underarm','tuck','hold'],['sugar','sidepass','underarm','tuck','soin'],['basic8','circle','soout','texas']];
 const push=()=>{hist.push([...st.seq]);if(hist.length>50)hist.shift()};
 // 공유 패턴: 승인된 것만 받아 옴. 데이터는 [[동작, 박], ...]
 let shared=[];
 const okSeq=d=>Array.isArray(d)&&d.length&&d.length<=16&&d.every(x=>Array.isArray(x)&&(x[0]=='c'?clean(x[2])&&CN.includes(x[1]):x[0]=='hold'?x[1]==2:by[x[0]]&&(by[x[0]].flex?[6,8,10,12].includes(x[1]):N0[x[0]]==x[1])))&&d.reduce((a,x)=>a+x[1],0)==32;
 // 번호: 기본 예시가 앞, 공유 패턴은 받은 순서대로 뒤에 붙음
-const list=()=>[...EX.map(q=>({q})),...shared],same=(a,b)=>a&&b&&a.nick==b.nick&&JSON.stringify(a.d)==JSON.stringify(b.d);
+const list=()=>[...EX,...shared],same=(a,b)=>a&&b&&a.nick==b.nick&&JSON.stringify(a.d)==JSON.stringify(b.d);
 const at=()=>list().findIndex(x=>st.by?x.d&&same(x,st.by):x.q&&x.q.join()==st.seq.join());
 function plist(){const c=at(),l=list();$('no').textContent=c<0?'':`${c+1}번 패턴`;
  $('pl').innerHTML=l.map((x,i)=>{const a=(x.d||x.q.map(k=>[k,mv(k)==HOLD?2:N0[k]])).map(y=>y[0]=='c'?{nm:clean(y[2]),n:y[1],col:hue(clean(y[2]))}:{nm:mv(y[0]).nm,n:y[1],col:mv(y[0]).col}),t=[];for(const m of a){const e=t[t.length-1];e?.nm==m.nm?e.x++:t.push({nm:m.nm,x:1})}
-  return`<li><button data-pk="${i}" aria-pressed="${i==c}"><b>${i+1}</b><span class="s" aria-hidden="true">${a.map(m=>`<i style="flex:${m.n};background:${m.col}"></i>`).join('')}</span><span>${t.map(m=>m.nm+(m.x>1?` ×${m.x}`:'')).join(' → ')}</span>${x.nick?`<small>${esc(x.nick)} 님${x.club?` (${esc(x.club)})`:''}</small>`:''}</button></li>`}).join('')}
+  return`<li><button data-pk="${i}" aria-pressed="${i==c}"><b>${i+1}</b><span class="s" aria-hidden="true">${a.map(m=>`<i style="flex:${m.n};background:${m.col}"></i>`).join('')}</span><span>${t.map(m=>m.nm+(m.x>1?` ×${m.x}`:'')).join(' → ')}</span>${x.nick?`<small>${esc(x.nick)} 님${x.club?` (${esc(x.club)})`:''}</small>`:x.src?`<small>${x.src}</small>`:''}</button></li>`}).join('')}
 function pick(i){const x=list()[i],on=run?.kind=='phrase';if(!x)return;stop();if(x.d){st.by=x;st.seq=x.d.map(guest)}else{st.by=null;st.seq=[...x.q]}counts();sel=-1;hist=[];st.p=st.seq.find(i=>by[i])||st.p;st.t=0;pattern();phrase();if(on)start('phrase')}
-function credit(){const b=st.mode=='phrase'&&st.by;$('by').hidden=!b;if(b)$('by').innerHTML=`<b>${esc(b.nick)} 님${b.club?` (${esc(b.club)})`:''}</b>이 공유해 주신 패턴입니다.${b.memo?`<br><span class="small">${esc(b.memo)}</span>`:''}`}
+function credit(){const g=st.mode=='phrase',b=g&&st.by,e=g&&!b?list()[at()]:null,memo=t=>t?`<br><span class="small">${t}</span>`:'';$('by').hidden=!b&&!e?.src;
+ if(b)$('by').innerHTML=`<b>${esc(b.nick)} 님${b.club?` (${esc(b.club)})`:''}</b>이 공유해 주신 패턴입니다.${memo(esc(b.memo||''))}`;else if(e?.src)$('by').innerHTML=`<b>${e.src}</b>에서 가져온 패턴입니다.${memo(e.memo)}`}
 const TX={phrase:['초보 린디하퍼를 위한 프레이즈 가이드','4프레이즈를 채워봅시다'],lab:['나만의 패턴 만들기','동작을 자유롭게 넣어 나만의 패턴을 만들고, 옆의 영상을 보며 반주에 맞춰 연습해 보세요.'],moves:['동작 모아보기','동작을 누르면 영상을 볼 수 있어요.']},wide=matchMedia('(min-width:901px)');
 // 넓은 화면의 가이드: 왼쪽에 순서와 설명, 오른쪽에 영상
 function place(){const g=st.mode=='phrase'&&wide.matches;if(g)$('board').append($('ttl'),$('desc'));else{$('info').prepend($('ttl'));$('info').append($('desc'))}}
@@ -487,7 +499,7 @@ addEventListener('click',e=>{if(noClick){noClick=false;e.stopPropagation();e.pre
 addEventListener('keydown',e=>{if(e.key=='Escape'&&dg)drop(false);const k=document.activeElement?.dataset?.k;if(k==null||st.mode=='phrase'||!/^(Delete|Backspace|ArrowLeft|ArrowRight)$/.test(e.key))return;e.preventDefault();sel=+k;if(e.key[0]!='A')return $('del').onclick();const d=e.key=='ArrowLeft'?-1:1;if(sel+d<0||sel+d>=st.seq.length)return;move(d);document.querySelector(`.eight [data-k="${sel}"]`)?.focus()});
 
 const all=()=>{$('bpm').value=$('bpmo').textContent=st.bpm2;pattern();phrase()};all();
-const route=()=>mode({'#lab':'lab','#share':'lab','#moves':'moves'}[location.hash]||'phrase');addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+const route=()=>{mode({'#lab':'lab','#share':'lab','#moves':'moves'}[location.hash]||'phrase');if(st.mode=='phrase'&&!st.by&&at()<0)pick(0)};addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 $('sn').value=st.me.n;$('sc').value=st.me.c;
 for(const[i,k]of[['sn','n'],['sc','c']])$(i).oninput=e=>{st.me[k]=e.target.value;save();$('se').textContent=''};
 const se=t=>$('se').textContent=t,ro2=()=>st.seq.map(i=>mv(i).nm).join(' → ');
