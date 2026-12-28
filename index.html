@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1011);--ink:light-dark(#2a1213,#fbe9e4);--sub:light-dark(#6d4a48,#d3b1aa);--red:light-dark(#c4301b,#7d1f12);--card:light-dark(#fff,#2b191a);--soft:light-dark(#ffe3db,#3a2021);--line:light-dark(#e8c5bc,#5a3737);--teal:light-dark(#0c4d50,#0a3a3d);--floor:light-dark(#f1ca8c,#b88a51);--plank:light-dark(#dcae69,#a0733d);--lead:#1c3f94;--foll:#b5124f;--st:light-dark(#00766a,#4fd0bf);--co:light-dark(#c24a00,#ff9d5c);--hot:light-dark(#c4301b,#ff8b73)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1011);--ink:light-dark(#2a1213,#fbe9e4);--sub:light-dark(#6d4a48,#d3b1aa);--red:#660033;--card:light-dark(#fff,#29161f);--soft:light-dark(#fbe4ec,#3d2030);--line:light-dark(#e6c3d1,#5e3a4a);--lead:#1c3f94;--foll:#b5124f;--st:light-dark(#00766a,#4fd0bf);--co:light-dark(#c24a00,#ff9d5c);--hot:light-dark(#660033,#ff9dbd)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
@@ -31,7 +31,7 @@ nav{display:flex;gap:4px 22px;flex-wrap:wrap;margin-bottom:14px}nav a{color:#fff
 .eight button{grid-row:1;z-index:1;height:68px;padding:4px 8px;text-align:left;color:#fff;line-height:1.2;overflow:hidden;border-radius:5px}.eight button.sel{box-shadow:inset 0 0 0 4px #ffd23f}
 .eight::after{content:'';grid-row:1;grid-column:1/-1;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,#fff6 0 1px,#0000 1px 12.5%);align-self:end;height:12px}
 .eight u{grid-row:1;z-index:3;pointer-events:none;border:4px solid #ffd23f;box-shadow:0 0 0 1.5px #2a1213;border-radius:5px;height:68px}
-#say{font:400 26px/1.25 "Do Hyeon","Noto Sans KR",sans-serif;margin:14px 0 2px;min-height:33px}#hint{min-height:52px;margin-bottom:10px}
+#say{font:400 26px/1.25 "Do Hyeon","Noto Sans KR",sans-serif;margin:12px 0 2px;min-height:33px}#hint{margin-bottom:10px}
 #bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:8px}
 #bank div{display:flex;border-radius:8px;overflow:hidden;background:var(--soft)}#bank button:not(.v){flex:1;text-align:left;border-radius:0;border-left:0;display:flex;align-items:center;gap:8px;padding-left:10px}#bank s{width:14px;height:26px;border-radius:4px;flex:none}#bank small{color:var(--sub);white-space:nowrap}
 #phrase #bank .v{flex:none;justify-content:center;display:grid;place-items:center;padding:0 12px;color:var(--hot);font-weight:700;border-left:2px solid var(--card)}
@@ -46,17 +46,17 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-deco
 #strip button{padding:4px 0 6px;border-radius:6px;background:none;display:grid;justify-items:center;line-height:1.25}#strip button.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--hot)}
 #strip b{font:400 24px "Do Hyeon",sans-serif}#strip .bar{height:56px;width:100%;position:relative}#strip .bar::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid var(--line)}#strip i{position:absolute;left:22%;right:22%;border-radius:3px}
 #strip span{font-size:13px;white-space:nowrap}.L{color:light-dark(#1c3f94,#a9c0ff)}.F{color:light-dark(#b5124f,#ff9dc0)}
-#now{min-height:150px}#now h4{font:400 24px/1.2 "Do Hyeon","Noto Sans KR",sans-serif;margin:0 0 4px}
+#now{min-height:88px}#now h4{font:400 24px/1.2 "Do Hyeon","Noto Sans KR",sans-serif;margin:0 0 4px}
 @media(max-width:900px){#desk{grid-template-columns:minmax(0,1fr)}#info{border-left:0;border-top:8px solid var(--soft)}}
 @media(max-width:520px){.eight button{font-size:14px;padding:4px 5px}}
-footer{background:var(--red);color:#fff}footer button,#inl{background:#fff;color:#a82412;border-radius:8px;min-height:44px;padding:9px 14px;cursor:pointer}#inl{position:relative}#in{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}#inl:focus-within{outline:3px solid #ffd23f}
+footer{background:var(--red);color:#fff}footer button,#inl{background:#fff;color:#660033;border-radius:8px;min-height:44px;padding:9px 14px;cursor:pointer}#inl{position:relative}#in{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}#inl:focus-within{outline:3px solid #ffd23f}
 </style>
 <section class="band" id="phrase">
-<nav aria-label="사이트 메뉴"><a href="#phrase">프레이즈 만들기</a><a href="#concepts">개념 사전</a><a href="#music">음악 구조</a><a href="https://www.youtube.com/playlist?list=PLgpHtOHbO0puAdxl-lQ3DCIdAZm-dI9Hd" target="_blank" rel="noopener">동작 영상 모음</a></nav>
+<nav aria-label="바로가기"><a href="https://www.youtube.com/playlist?list=PLgpHtOHbO0puAdxl-lQ3DCIdAZm-dI9Hd" target="_blank" rel="noopener">동작 영상 모음</a></nav>
 <h1>패턴을 이어 프레이즈를 채워요</h1>
 <p>패턴을 눌러 박자를 채우고, 모르는 동작은 영상으로 확인한 뒤 스윙 반주에 맞춰 이어 보세요.</p>
 <div id="desk"><div id="board">
-<div class="row"><button id="l32">프레이즈 32박</button><button id="l48">블루스 48박</button><button id="ex">예시 바꾸기</button></div>
+<div class="row"><button id="ex">다음 패턴</button></div>
 <div id="grid"></div>
 <p id="say" aria-live="polite"></p><p id="hint"></p>
 <div class="row"><button id="pp" class="go">재생</button><button id="undo">되돌리기</button><button id="left">앞으로 옮기기</button><button id="right">뒤로 옮기기</button><button id="del">선택 삭제</button><button id="clr">비우기</button><button id="brk" aria-pressed="false">마지막 4박 브레이크</button><label class="row" for="bpm">반주 빠르기 <input type="range" id="bpm" min="40" max="220" step="5"><output id="bpmo"></output></label></div>
@@ -76,33 +76,6 @@ footer{background:var(--red);color:#fff}footer button,#inl{background:#fff;color
 <p class="small">막대가 위로 솟으면 <b style="color:var(--st)">스트레치</b>, 아래로 내려가면 <b style="color:var(--co)">컴프레션</b>이에요. 발은 위가 리더, 아래가 팔로워이고 킥은 괄호로 표시해요. 카운트와 발은 강사와 스타일에 따라 달라요.</p>
 </div></div></section>
 
-<style>
-#dict{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
-#list h3{font-size:18px;margin:16px 0 6px;color:var(--sub)}#q{width:100%;height:46px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
-#one{display:grid;gap:18px;align-content:start}#one h3{font-size:36px}#fig{width:100%;max-height:270px;background:var(--soft);border-radius:12px}
-dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;margin:0}dt{font-weight:700;color:var(--hot)}dd{margin:0}
-#uses{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}#uses h4{grid-column:1/-1}#uses>div{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#uses b{width:9.5em}
-@media(max-width:760px){#dict{grid-template-columns:minmax(0,1fr)}#uses b{width:100%}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
-</style>
-<section class="band" id="concepts"><h2>개념을 고르면 패턴이 보여요</h2>
-<p>카운트 버튼을 누르면 그 패턴의 설명과 영상 링크로 이동해요.</p>
-<div id="dict"><div id="list"><input id="q" type="search" placeholder="개념 찾기" aria-label="개념 찾기"><div id="cl"></div></div><div id="one"></div></div></section>
-
-<style>
-#music{background:var(--teal);color:#fff}#music button{background:#fff;color:#0c4d50}
-.form{display:flex;gap:4px;margin:8px 0 4px}.form div{flex:1;border-radius:8px;padding:12px 10px;background:#17757a;min-height:96px}.form div.b{background:#ffb8a6;color:#2a1213}.form strong{display:block;font:400 30px/1.1 "Do Hyeon",sans-serif}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px clamp(20px,4vw,56px)}
-.arc{display:flex;align-items:flex-end;gap:4px;height:170px;margin-top:8px}.arc div{flex:1;background:#17757a;border-radius:8px 8px 0 0;padding:8px 6px;font-size:14px;line-height:1.3}
-.sw{display:flex;height:44px;gap:3px;margin:6px 0 12px}.sw i{background:#ffb8a6;border-radius:5px}.sw i:nth-child(even){background:#17757a}
-@media(max-width:520px){.form div{padding:10px 6px;font-size:14px}}
-</style>
-<section class="band" id="music"><h2>재즈는 여덟 박씩 말해요</h2>
-<p>4박이 한 마디, 두 마디가 춤의 에잇(8박) 하나예요. 에잇 네 개, 32박이 모이면 음악의 한 문단인 프레이즈가 돼요.</p>
-<div class="two"><div><h3>32마디 AABA</h3><div class="form"><div><strong>A</strong>에잇 4개<br>주제</div><div><strong>A</strong>에잇 4개<br>반복</div><div class="b"><strong>B</strong>에잇 4개<br>브리지</div><div><strong>A</strong>에잇 4개<br>돌아옴</div></div><p>브리지에서 화성과 분위기가 바뀌어요. 패턴 계열이나 에너지를 바꾸기 좋은 자리예요.</p></div>
-<div><h3>12마디 블루스</h3><div class="form"><div><strong>4마디</strong>에잇 2개<br>말을 건다</div><div><strong>4마디</strong>에잇 2개<br>다시 건다</div><div class="b"><strong>4마디</strong>에잇 2개<br>대답한다</div></div><p>한 바퀴가 48박이에요. 32박 감각으로 추면 프레이즈 끝이 어긋나니 귀로 구분해 보세요.</p></div>
-<div><h3>빅밴드 곡의 흔한 흐름</h3><div class="arc"><div style="height:42%">인트로</div><div style="height:55%">멜로디</div><div style="height:66%">솔로</div><div style="height:100%;background:#ffb8a6;color:#2a1213">샤우트 코러스<br>절정</div><div style="height:48%">엔딩</div></div></div>
-<div><h3>스윙 리듬</h3><p>한 박을 똑같이 나누지 않고 길고 짧게 나눠요. 곡이 빨라질수록 둘의 차이는 줄어들어요.</p><p style="margin-top:8px">똑같이 나누면</p><div class="sw"><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i><i style="flex:1"></i></div><p>스윙하면</p><div class="sw"><i style="flex:2"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i></div><div class="row"><button id="even">똑같이 나눈 소리</button><button id="swing">스윙한 소리</button></div></div></div></section>
-
 <footer class="band"><h3>오늘의 연습 순서</h3><p style="margin-bottom:0">6카운트 기본으로 펄스를 맞추고, 린디 서클에서 카운터밸런스를 느낀 다음, 스윙아웃을 60 정도의 느린 빠르기로 반복해 보세요. 실제 연결감은 파트너와 수업에서 확인하는 것이 가장 정확해요.</p><h3 style="margin-top:28px">내 설정 옮기기</h3><p>프레이즈, 구간 반복, 바꾼 링크와 카운트는 이 브라우저에만 저장돼요.</p><div class="row"><button id="out">설정 파일로 저장</button><label id="inl" for="in">설정 파일 불러오기<input id="in" type="file" accept=".json,application/json"></label><span id="bm" aria-live="polite"></span></div></footer>
 
 <script>{
@@ -113,96 +86,96 @@ const S8=[[0,'L','b'],[1,'R'],[2,'L'],[2+A,'R'],[3,'L'],[4,'R'],[5,'L'],[6,'R'],
 const CH=[[0,'L','b'],[1,'R'],[2,'L','k'],[3,'L'],[4,'R','k'],[6,'R','kb'],[7,'R']];
 const flip=s=>s.map(([t,f,k])=>[t,f=='L'?'R':'L',k]);
 const POS={open:'오픈',closed:'클로즈드',side:'나란한 자세',tandem:'탠덤'};
-// c: 카운트별 [국면, 힘(+스트레치, -컴프레션), 설명, 개념]
+// c: 카운트별 [국면, 힘(+스트레치, -컴프레션), 설명]
 const P=[
 {id:'swingout',g:'swing',v:'B8_zhldNvpA',nm:'스윙아웃',n:8,col:'#a82412',from:['open','closed'],to:'open',S:S8,
  bad:'5카운트에서 팔로 밀어내기. 회전이 이미 만든 모멘텀을 놓아주면 충분해요.',nx:['swingout','circle','sidepass'],c:[
- ['스트레치에서 출발',.85,'서로 멀어지며 쌓은 스트레치가 팔로워를 앞으로 출발시켜요.',['stretch','pulse']],
- ['가속',.45,'팔로워는 리더 쪽으로 계속 걸어가고, 리더는 길을 비키며 다가가요.',['release','momentum']],
- ['만나기',-.2,'리더가 오른팔로 팔로워의 등을 받아 클로즈드로 들어가요. 멈추지 않고 방향만 바꿔요.',['frame','triple','momentum']],
- ['캐치와 회전',.4,'직선으로 오던 모멘텀이 회전으로 바뀌어요. 서로의 무게를 받아 주세요.',['counter','momentum']],
- ['가장 응축된 순간',.7,'둘이 가장 가까이에서 돌아요. 몸이 바깥으로 나가려는 만큼 서로 붙잡아 균형을 잡아요.',['counter','frame']],
- ['릴리즈',.2,'리더의 오른팔이 열리고 팔로워가 왔던 방향으로 나가요.',['release','momentum']],
- ['감속',.5,'트리플로 속도를 줄여요. 팔이 아니라 등과 중심이 멀어지게 하세요.',['triple','stretch']],
- ['다시 스트레치',.8,'몸을 가라앉히며 연결을 새로 채워요. 다음 1카운트의 연료가 돼요.',['stretch','anchor']]]},
+ ['스트레치에서 출발',.85,'서로 멀어지며 쌓은 스트레치가 팔로워를 앞으로 출발시켜요.'],
+ ['가속',.45,'팔로워는 리더 쪽으로 계속 걸어가고, 리더는 길을 비키며 다가가요.'],
+ ['만나기',-.2,'리더가 오른팔로 팔로워의 등을 받아 클로즈드로 들어가요. 멈추지 않고 방향만 바꿔요.'],
+ ['캐치와 회전',.4,'직선으로 오던 모멘텀이 회전으로 바뀌어요. 서로의 무게를 받아 주세요.'],
+ ['가장 응축된 순간',.7,'둘이 가장 가까이에서 돌아요. 몸이 바깥으로 나가려는 만큼 서로 붙잡아 균형을 잡아요.'],
+ ['릴리즈',.2,'리더의 오른팔이 열리고 팔로워가 왔던 방향으로 나가요.'],
+ ['감속',.5,'트리플로 속도를 줄여요. 팔이 아니라 등과 중심이 멀어지게 하세요.'],
+ ['다시 스트레치',.8,'몸을 가라앉히며 연결을 새로 채워요. 다음 1카운트의 연료가 돼요.']]},
 {id:'circle',g:'base',v:'DOoDLffgomg',nm:'린디 서클',n:8,col:'#8a4b00',from:['open','closed'],to:'closed',S:S8,
  bad:'원을 크게 걷기. 둘 사이의 가운데 점을 함께 돈다고 생각하세요.',nx:['swingout','basic6','sidech'],c:[
- ['살짝 열기',.45,'클로즈드를 유지한 채 락스텝으로 작은 스트레치를 만들어요.',['stretch','pulse']],
- ['회전 시작',.25,'돌아오는 체중을 시계 방향 회전으로 보내요.',['release','weight']],
- ['트리플로 돌기',.4,'작은 걸음으로 서로의 발 바깥을 돌아요.',['triple','frame']],
- ['균형 찾기',.6,'등과 손의 연결이 같은 정도로 채워지는지 느껴 보세요.',['counter','match']],
- ['함께 돌기',.65,'서로 반대쪽으로 같은 만큼 체중을 보내면 회전이 가벼워져요.',['counter','momentum']],
- ['회전 이어가기',.5,'새로 밀지 않아도 회전이 이어져요.',['momentum','frame']],
- ['감속',.3,'스윙아웃과 달리 팔을 열지 않고 회전만 줄여요.',['triple','frame']],
- ['클로즈드로 정리',.2,'붙은 채로 다음 락스텝을 준비해요.',['weight','match']]]},
+ ['살짝 열기',.45,'클로즈드를 유지한 채 락스텝으로 작은 스트레치를 만들어요.'],
+ ['회전 시작',.25,'돌아오는 체중을 시계 방향 회전으로 보내요.'],
+ ['트리플로 돌기',.4,'작은 걸음으로 서로의 발 바깥을 돌아요.'],
+ ['균형 찾기',.6,'등과 손의 연결이 같은 정도로 채워지는지 느껴 보세요.'],
+ ['함께 돌기',.65,'서로 반대쪽으로 같은 만큼 체중을 보내면 회전이 가벼워져요.'],
+ ['회전 이어가기',.5,'새로 밀지 않아도 회전이 이어져요.'],
+ ['감속',.3,'스윙아웃과 달리 팔을 열지 않고 회전만 줄여요.'],
+ ['클로즈드로 정리',.2,'붙은 채로 다음 락스텝을 준비해요.']]},
 {id:'basic6',g:'base',v:'Br8ZReAgcL0',nm:'6카운트 기본',n:6,col:'#4e6b00',from:['open','closed'],to:'closed',S:S6,
  bad:'트리플에서 뛰기. 위가 아니라 바닥 쪽으로 가라앉으세요.',nx:['tuck','sidepass','circle'],c:[
- ['락스텝, 뒤로',.4,'한 발을 뒤로 디디며 작은 스트레치를 만들어요.',['stretch','weight']],
- ['락스텝, 제자리',.15,'앞발로 체중이 돌아오며 스트레치가 풀려요.',['release','weight']],
- ['첫 트리플',-.1,'3과 & 사이는 길게, &와 4 사이는 짧게 밟아요.',['triple','swing']],
- ['첫 트리플 끝',0,'한쪽 발에 체중을 확실히 실어요.',['weight','pulse']],
- ['두 번째 트리플',-.1,'반대쪽으로 같은 리듬을 반복해요.',['triple','swing']],
- ['두 번째 트리플 끝',.15,'프레임을 유지하고 다음 락스텝을 준비해요.',['frame','pulse']]]},
+ ['락스텝, 뒤로',.4,'한 발을 뒤로 디디며 작은 스트레치를 만들어요.'],
+ ['락스텝, 제자리',.15,'앞발로 체중이 돌아오며 스트레치가 풀려요.'],
+ ['첫 트리플',-.1,'3과 & 사이는 길게, &와 4 사이는 짧게 밟아요.'],
+ ['첫 트리플 끝',0,'한쪽 발에 체중을 확실히 실어요.'],
+ ['두 번째 트리플',-.1,'반대쪽으로 같은 리듬을 반복해요.'],
+ ['두 번째 트리플 끝',.15,'프레임을 유지하고 다음 락스텝을 준비해요.']]},
 {id:'sidepass',g:'turn',v:'HMHr6lPH1eY',nm:'사이드 패스',n:6,col:'#0b6a7a',from:['open','closed'],to:'open',S:S6,
  bad:'지나가는 팔로워를 계속 당기기. 출발시켰다면 길을 비켜 주세요.',nx:['swingout','underarm','tuck'],c:[
- ['스트레치',.8,'락스텝으로 멀어지며 출발 에너지를 모아요.',['stretch','pulse']],
- ['출발',.4,'리더가 길에서 비켜서며 팔로워가 지나갈 공간을 열어요.',['release','momentum']],
- ['지나가기',.1,'팔로워가 리더의 왼쪽으로 지나가요. 연결은 가볍게 남겨요.',['momentum','triple']],
- ['자리 바꾸기',.15,'리더도 따라 돌며 팔로워를 계속 마주 봐요.',['momentum','match']],
- ['감속',.5,'반대편에 도착하며 텐션이 차오르기 시작해요.',['triple','tension']],
- ['다시 연결',.75,'둘 다 중심을 뒤에 두고 새 스트레치를 만들어요.',['stretch','anchor']]]},
+ ['스트레치',.8,'락스텝으로 멀어지며 출발 에너지를 모아요.'],
+ ['출발',.4,'리더가 길에서 비켜서며 팔로워가 지나갈 공간을 열어요.'],
+ ['지나가기',.1,'팔로워가 리더의 왼쪽으로 지나가요. 연결은 가볍게 남겨요.'],
+ ['자리 바꾸기',.15,'리더도 따라 돌며 팔로워를 계속 마주 봐요.'],
+ ['감속',.5,'반대편에 도착하며 텐션이 차오르기 시작해요.'],
+ ['다시 연결',.75,'둘 다 중심을 뒤에 두고 새 스트레치를 만들어요.']]},
 {id:'underarm',g:'turn',v:'7BpyrLWTsYM',al:'언더암 패스',nm:'언더암 턴',n:6,col:'#5b3a99',from:['open','closed'],to:'open',S:S6,
  bad:'손을 세게 돌리기. 리더의 손은 길을 보여주고 회전은 팔로워의 몸이 해요.',nx:['swingout','sidepass','tuck'],c:[
- ['스트레치',.8,'사이드 패스와 같은 방식으로 출발해요.',['stretch','pulse']],
- ['출발하며 손 들기',.35,'팔로워가 움직이기 시작한 뒤에 손을 들어 문을 만들어요.',['release','momentum']],
- ['문으로 들어가기',.1,'팔로워가 리더의 오른쪽, 들린 손 아래로 지나가요.',['momentum','triple']],
- ['손 아래에서 회전',.05,'손은 머리 위에 두고 당기지 않아요. 팔로워는 자기 축 위에서 돌아요.',['momentum','weight']],
- ['마주 보기',.45,'손을 내리며 텐션을 다시 찾아요.',['triple','tension']],
- ['다시 연결',.75,'서로의 힘을 맞추며 마무리해요.',['stretch','match','anchor']]]},
+ ['스트레치',.8,'사이드 패스와 같은 방식으로 출발해요.'],
+ ['출발하며 손 들기',.35,'팔로워가 움직이기 시작한 뒤에 손을 들어 문을 만들어요.'],
+ ['문으로 들어가기',.1,'팔로워가 리더의 오른쪽, 들린 손 아래로 지나가요.'],
+ ['손 아래에서 회전',.05,'손은 머리 위에 두고 당기지 않아요. 팔로워는 자기 축 위에서 돌아요.'],
+ ['마주 보기',.45,'손을 내리며 텐션을 다시 찾아요.'],
+ ['다시 연결',.75,'서로의 힘을 맞추며 마무리해요.']]},
 {id:'tuck',g:'turn',v:'mvolWP_nlGk',nm:'턱턴',n:6,col:'#a8480a',from:['open','closed'],to:'open',S:S6,
  bad:'팔로만 밀기. 둘이 함께 눌러야 반동이 생겨요.',nx:['swingout','sidepass','underarm'],c:[
- ['스트레치',.7,'락스텝으로 반대 방향의 에너지를 먼저 만들어요.',['stretch','pulse']],
- ['가까워지기',.25,'스트레치를 풀며 서로에게 다가가요.',['release','momentum']],
- ['턱',-.55,'팔로워의 몸이 살짝 감기며 손 사이에 누르는 힘이 생겨요.',['comp','frame']],
- ['최대 컴프레션',-.9,'서로 같은 힘으로 받쳐요. 이 압력이 회전의 재료예요.',['comp','match']],
- ['풀려나며 회전',-.1,'누르던 힘을 놓으면 팔로워가 오른쪽으로 돌며 나가요.',['release','momentum']],
- ['받아내기',.65,'회전이 끝나면 손을 다시 잡고 스트레치로 이어가요.',['stretch','match']]]},
+ ['스트레치',.7,'락스텝으로 반대 방향의 에너지를 먼저 만들어요.'],
+ ['가까워지기',.25,'스트레치를 풀며 서로에게 다가가요.'],
+ ['턱',-.55,'팔로워의 몸이 살짝 감기며 손 사이에 누르는 힘이 생겨요.'],
+ ['최대 컴프레션',-.9,'서로 같은 힘으로 받쳐요. 이 압력이 회전의 재료예요.'],
+ ['풀려나며 회전',-.1,'누르던 힘을 놓으면 팔로워가 오른쪽으로 돌며 나가요.'],
+ ['받아내기',.65,'회전이 끝나면 손을 다시 잡고 스트레치로 이어가요.']]},
 {id:'sidech',g:'ch',v:'',nm:'나란히 찰스턴',n:8,col:'#1c3f94',from:['side','closed'],to:'side',S:CH,
  bad:'다리를 높이 차려고 상체를 세우기. 무릎을 풀고 낮게 차세요.',nx:['sidech','swingout','circle'],c:[
- ['뒤로 락',.3,'나란히 서서 바깥쪽 발을 뒤로 디뎌요.',['weight','pulse']],
- ['앞발로',.1,'안쪽 발로 체중을 되돌려요.',['weight','pulse']],
- ['킥',.1,'바깥쪽 발을 앞으로 차요. 체중은 안쪽 발에 남아요.',['weight','frame']],
- ['디디기',.05,'찼던 발로 내려서요.',['weight','pulse']],
- ['반대발 앞킥',.1,'안쪽 발을 앞으로 차요. 리더의 오른팔이 둘의 몸을 하나로 묶어요.',['frame','match']],
- ['무릎 접기',.05,'발을 바로 내리지 않고 무릎을 접어 기다려요. 펄스는 계속돼요.',['pulse','match']],
- ['뒤로 킥',.15,'같은 발을 뒤로 보내고 상체는 살짝 앞에 둬요.',['pulse','frame']],
- ['디디기',.1,'안쪽 발에 체중을 싣고 처음으로 돌아가요.',['weight','pulse']]]},
+ ['뒤로 락',.3,'나란히 서서 바깥쪽 발을 뒤로 디뎌요.'],
+ ['앞발로',.1,'안쪽 발로 체중을 되돌려요.'],
+ ['킥',.1,'바깥쪽 발을 앞으로 차요. 체중은 안쪽 발에 남아요.'],
+ ['디디기',.05,'찼던 발로 내려서요.'],
+ ['반대발 앞킥',.1,'안쪽 발을 앞으로 차요. 리더의 오른팔이 둘의 몸을 하나로 묶어요.'],
+ ['무릎 접기',.05,'발을 바로 내리지 않고 무릎을 접어 기다려요. 펄스는 계속돼요.'],
+ ['뒤로 킥',.15,'같은 발을 뒤로 보내고 상체는 살짝 앞에 둬요.'],
+ ['디디기',.1,'안쪽 발에 체중을 싣고 처음으로 돌아가요.']]},
 {id:'tandem',g:'ch',v:'',nm:'탠덤 찰스턴',n:8,col:'#0c4d50',from:['tandem'],to:'tandem',S:CH,same:1,
  bad:'팔을 뻣뻣하게 펴기. 손은 가볍게 잡고 간격은 몸으로 맞추세요.',nx:['tandem'],c:[
- ['뒤로 락',.35,'앞뒤로 서서 둘 다 왼발을 뒤로 디뎌요.',['weight','tension']],
- ['앞발로',.1,'오른발로 체중을 되돌려요.',['weight','pulse']],
- ['왼발 킥',.05,'같은 발을 같은 높이로 차면 간격이 유지돼요.',['match','frame']],
- ['디디기',0,'왼발로 내려서요.',['weight','pulse']],
- ['오른발 앞킥',.05,'리더는 팔로워 발 옆 공간으로 차요.',['match','weight']],
- ['무릎 접기',0,'서로의 펄스를 들으며 기다려요.',['pulse','match']],
- ['뒤로 킥',.1,'뒤에 있는 사람과의 거리를 살피며 작게 차요.',['pulse','frame']],
- ['디디기',.15,'오른발에 체중을 싣고 다시 시작해요.',['weight','pulse']]]}];
+ ['뒤로 락',.35,'앞뒤로 서서 둘 다 왼발을 뒤로 디뎌요.'],
+ ['앞발로',.1,'오른발로 체중을 되돌려요.'],
+ ['왼발 킥',.05,'같은 발을 같은 높이로 차면 간격이 유지돼요.'],
+ ['디디기',0,'왼발로 내려서요.'],
+ ['오른발 앞킥',.05,'리더는 팔로워 발 옆 공간으로 차요.'],
+ ['무릎 접기',0,'서로의 펄스를 들으며 기다려요.'],
+ ['뒤로 킥',.1,'뒤에 있는 사람과의 거리를 살피며 작게 차요.'],
+ ['디디기',.15,'오른발에 체중을 싣고 다시 시작해요.']]}];
 // 스윙아웃 변형: 기본 스윙아웃의 카운트 설명에서 달라지는 곳만 바꿈
 const so=o=>P[0].c.map((c,i)=>o[i+1]||c),SW={g:'swing',n:8,from:['open','closed'],to:'open',S:S8,nx:['swingout','circle','sidepass']};
 P.push(
 {id:'basic8',g:'base',v:'oMWmRNvQ1BU',nm:'8카운트 기본',n:8,col:'#6b5200',from:['open','closed'],to:'closed',S:S8,bad:'5-6의 두 걸음을 서두르기. 트리플 사이에서 한 박씩 온전히 디디세요.',nx:['circle','sendout','swingout'],c:[
- ['락스텝, 뒤로',.4,'한 발을 뒤로 디디며 작은 스트레치를 만들어요.',['stretch','weight']],['락스텝, 제자리',.15,'앞발로 체중이 돌아와요.',['release','weight']],
- ['첫 트리플',-.1,'길고 짧고 길게, 낮게 지나가요.',['triple','swing']],['첫 트리플 끝',0,'한쪽 발에 체중을 확실히 실어요.',['weight','pulse']],
- ['스텝',.1,'한 박에 한 걸음 디뎌요. 6카운트 기본과 달라지는 자리예요.',['weight','pulse']],['스텝',.1,'한 걸음 더 디디며 펄스를 유지해요.',['weight','pulse']],
- ['두 번째 트리플',-.1,'다시 스윙 리듬으로 세 걸음을 밟아요.',['triple','swing']],['두 번째 트리플 끝',.15,'프레임을 유지하고 다음 락스텝을 준비해요.',['frame','pulse']]]},
+ ['락스텝, 뒤로',.4,'한 발을 뒤로 디디며 작은 스트레치를 만들어요.'],['락스텝, 제자리',.15,'앞발로 체중이 돌아와요.'],
+ ['첫 트리플',-.1,'길고 짧고 길게, 낮게 지나가요.'],['첫 트리플 끝',0,'한쪽 발에 체중을 확실히 실어요.'],
+ ['스텝',.1,'한 박에 한 걸음 디뎌요. 6카운트 기본과 달라지는 자리예요.'],['스텝',.1,'한 걸음 더 디디며 펄스를 유지해요.'],
+ ['두 번째 트리플',-.1,'다시 스윙 리듬으로 세 걸음을 밟아요.'],['두 번째 트리플 끝',.15,'프레임을 유지하고 다음 락스텝을 준비해요.']]},
 {id:'sugar',g:'turn',v:'rAnoZqTRIe0',nm:'슈가 푸쉬',n:6,col:'#87420a',from:['open'],to:'open',S:S6,bad:'리더가 팔로 밀어내기. 팔로워도 함께 눌러야 되돌아갈 힘이 생겨요.',nx:['tuck','sidepass','swingout'],c:[
- ['스트레치',.7,'서로 멀어진 상태에서 가까워질 힘을 모아요.',['stretch','pulse']],['다가가기',.3,'팔로워가 리더 쪽으로 와요.',['release','momentum']],
- ['만나기',-.5,'앞에서 만나 손 사이에 누르는 힘이 생겨요.',['comp','frame']],['누르기',-.8,'서로 같은 힘으로 받쳐요.',['comp','match']],
- ['되돌아가기',.1,'누르던 힘을 놓으며 왔던 방향으로 돌아가요.',['release','momentum']],['다시 연결',.7,'속도를 줄이며 새 스트레치를 만들어요.',['stretch','anchor']]]},
-{...SW,id:'soout',v:'TFFpMDBryC8',nm:'아웃사이드 스윙아웃',col:'#96304c',bad:'들어 올린 손을 세게 돌리기. 손은 방향만 보여주고 회전은 팔로워가 해요.',c:so({6:['나가며 오른쪽 회전',.1,'팔로워가 나가면서 오른쪽(아웃사이드)으로 돌아요. 들린 손은 머리 위에 둬요.',['release','momentum']],7:['회전 마무리',.35,'손을 내리며 서로를 다시 마주 봐요.',['triple','tension']]})},
-{...SW,id:'soin',v:'61QgSRU2XQA',nm:'인사이드 스윙아웃',col:'#7a1f5c',bad:'회전 신호를 늦게 주기. 팔로워가 나가기 시작할 때 길이 보여야 해요.',c:so({6:['나가며 왼쪽 회전',.1,'팔로워가 나가면서 왼쪽(인사이드)으로 돌아요. 아웃사이드와 도는 방향이 반대예요.',['release','momentum']],7:['회전 마무리',.35,'손을 내리며 서로를 다시 마주 봐요.',['triple','tension']]})},
-{...SW,id:'sofree',v:'0EOkby2B7NY',nm:'프리 스핀 스윙아웃',col:'#b03a1a',bad:'손을 놓으며 힘껏 밀기. 팔로워가 자기 축을 지킬 만큼만 보내세요.',c:so({6:['손을 놓고 회전',0,'리더가 손을 놓고 팔로워가 혼자 돌며 나가요.',['release','momentum']],7:['각자 균형',0,'연결이 없는 동안 각자 자기 축과 펄스를 지켜요.',['weight','pulse']],8:['다시 잡기',.6,'손을 다시 찾아 부드럽게 텐션을 채워요.',['tension','match']]})},
-{...SW,id:'texas',v:'rhwSgEeipSc',nm:'텍사스 토미',col:'#6e1a10',bad:'등 뒤의 팔을 당기거나 높이 들기. 어깨를 다칠 수 있으니 손을 낮게 두고, 걸리면 바로 놓으세요.',c:so({4:['등 뒤에서 손 바꾸기',.3,'팔로워의 등 뒤에서 리더가 손을 바꿔 잡아요. 손은 허리 높이에 가볍게 둬요.',['momentum','frame']],5:['방향 열기',.3,'당기지 않고 팔로워가 나갈 길을 열어요.',['momentum','frame']],6:['회전하며 나가기',.15,'등 뒤로 감긴 팔이 풀리는 방향으로 팔로워가 돌며 나가요.',['release','momentum']]})},
+ ['스트레치',.7,'서로 멀어진 상태에서 가까워질 힘을 모아요.'],['다가가기',.3,'팔로워가 리더 쪽으로 와요.'],
+ ['만나기',-.5,'앞에서 만나 손 사이에 누르는 힘이 생겨요.'],['누르기',-.8,'서로 같은 힘으로 받쳐요.'],
+ ['되돌아가기',.1,'누르던 힘을 놓으며 왔던 방향으로 돌아가요.'],['다시 연결',.7,'속도를 줄이며 새 스트레치를 만들어요.']]},
+{...SW,id:'soout',v:'TFFpMDBryC8',nm:'아웃사이드 스윙아웃',col:'#96304c',bad:'들어 올린 손을 세게 돌리기. 손은 방향만 보여주고 회전은 팔로워가 해요.',c:so({6:['나가며 오른쪽 회전',.1,'팔로워가 나가면서 오른쪽(아웃사이드)으로 돌아요. 들린 손은 머리 위에 둬요.'],7:['회전 마무리',.35,'손을 내리며 서로를 다시 마주 봐요.']})},
+{...SW,id:'soin',v:'61QgSRU2XQA',nm:'인사이드 스윙아웃',col:'#7a1f5c',bad:'회전 신호를 늦게 주기. 팔로워가 나가기 시작할 때 길이 보여야 해요.',c:so({6:['나가며 왼쪽 회전',.1,'팔로워가 나가면서 왼쪽(인사이드)으로 돌아요. 아웃사이드와 도는 방향이 반대예요.'],7:['회전 마무리',.35,'손을 내리며 서로를 다시 마주 봐요.']})},
+{...SW,id:'sofree',v:'0EOkby2B7NY',nm:'프리 스핀 스윙아웃',col:'#b03a1a',bad:'손을 놓으며 힘껏 밀기. 팔로워가 자기 축을 지킬 만큼만 보내세요.',c:so({6:['손을 놓고 회전',0,'리더가 손을 놓고 팔로워가 혼자 돌며 나가요.'],7:['각자 균형',0,'연결이 없는 동안 각자 자기 축과 펄스를 지켜요.'],8:['다시 잡기',.6,'손을 다시 찾아 부드럽게 텐션을 채워요.']})},
+{...SW,id:'texas',v:'rhwSgEeipSc',nm:'텍사스 토미',col:'#6e1a10',bad:'등 뒤의 팔을 당기거나 높이 들기. 어깨를 다칠 수 있으니 손을 낮게 두고, 걸리면 바로 놓으세요.',c:so({4:['등 뒤에서 손 바꾸기',.3,'팔로워의 등 뒤에서 리더가 손을 바꿔 잡아요. 손은 허리 높이에 가볍게 둬요.'],5:['방향 열기',.3,'당기지 않고 팔로워가 나갈 길을 열어요.'],6:['회전하며 나가기',.15,'등 뒤로 감긴 팔이 풀리는 방향으로 팔로워가 돌며 나가요.']})},
 // flex: 카운트를 영상에서 확인해 고칠 수 있는 패턴
 ...[['sendout','base','BCpX2Ib6_MY','센드 아웃',8,'#4a5d23','클로즈드에서 팔로워를 오픈으로 내보내는 연결 동작이에요.',['closed'],'open'],
 ['swingin','base','XYp-LCnqPWs','스윙 인',8,'#2f6b3c','오픈에서 팔로워를 클로즈드로 데려오는 연결 동작이에요.',['open'],'closed'],
@@ -213,38 +186,15 @@ P.push(
 ['hammer','turn','rLsZhi6C1Wk','해머락',6,'#4b4f63','팔로워의 한 팔이 등 뒤로 가는 자세를 만드는 패턴이에요. 등 뒤의 손은 허리 높이에 가볍게 두고, 불편하면 바로 놓으세요.'],
 ['barrel','turn','rLUkb32R0gc','배럴 롤',6,'#1f6480'],['block','turn','OacIISOT4hc','블락 턴',6,'#35608f'],['yoyo','turn','Gwd7m3fsKEY','요요',8,'#1f7468'],['shpop','turn','vOHsE275QCQ','숄더 팝',6,'#6a4a32'],['tuck2','turn','4gMdF0TcFZM','턱 턴 투 턴',6,'#94500f']
 ].map(([id,g,v,nm,n,col,ds,from,to])=>({id,g,v,nm,n,col,ds,from,to,flex:1})));
-const GR=[['all','전체'],['base','기초와 연결'],['turn','패스와 턴'],['swing','스윙아웃'],['ch','찰스턴']],CV={triple:'xeWwXxzvFNk',pulse:'xeWwXxzvFNk'},yt=v=>'https://www.youtube.com/watch?v='+v;
+const GR=[['all','전체'],['base','기초와 연결'],['turn','패스와 턴'],['swing','스윙아웃'],['ch','찰스턴']],CV={triple:'xeWwXxzvFNk'},yt=v=>'https://www.youtube.com/watch?v='+v;
 P.sort((a,b)=>GR.findIndex(g=>g[0]==a.g)-GR.findIndex(g=>g[0]==b.g));
 const steps=p=>p.S||(p.n==6?S6:p.n==8?S8:[]);
 const ro=x=>POS[x]+(x=='open'||x=='tandem'?'으로':'로');
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
-const C=[
-['몸',[
-['pulse','펄스','매 박자 무릎과 고관절이 부드럽게 가라앉는 움직임이에요. 둘이 같은 시간을 공유하게 해 줘요.','음악의 베이스에 맞춰 바닥이 살짝 푹신해지는 느낌','발끝으로 통통 튀어 오르기','베이스만 들으며 제자리에서 1분간 가라앉기',{d:1.5,dn:1}],
-['weight','체중 이동','한 발에서 다른 발로 무게를 완전히 옮기는 일이에요. 어느 발이 자유로운지 분명해야 신호가 전해져요.','디딘 발 위에 배꼽이 올라오는 느낌','두 발 사이에 체중을 남기기','한 걸음마다 멈춰 반대발을 들어 보기',{d:1.6,l:-7,r:7}],
-['triple','트리플 스텝','두 박 동안 세 번 디디는 스텝이에요. 길고 짧고 길게, 스윙 리듬 그대로 밟아요.','미끄러지듯 낮게 지나가는 세 걸음','세 걸음을 똑같은 길이로 밟기','“트리-플 스텝”이라고 말하며 걷기',{b:[2,1,3]}]]],
-['연결',[
-['frame','프레임','팔과 등, 몸통이 이어져 하나의 틀로 움직이는 상태예요.','손을 움직이지 않아도 몸이 돌면 상대가 아는 느낌','팔꿈치를 몸 뒤로 보내기','손을 맞댄 채 몸통만 좌우로 돌려 보기',{d:1.15}],
-['tension','텐션','서로 멀어지려 할 때 생기는 당기는 힘이에요.','문손잡이를 잡고 살짝 물러선 느낌','손가락과 이두근으로 움켜쥐기','손끝을 걸고 둘이 동시에 조금씩 물러서기',{d:2,l:-5,r:5,f:.5}],
-['comp','컴프레션','서로 가까워질 때 생기는 미는 힘이에요. 턱턴의 회전 재료가 돼요.','벽을 짚고 기댄 것처럼 등까지 전해지는 압력','손목만 꺾어 밀기','손바닥을 맞대고 같은 힘으로 기대기',{d:1.25,l:8,r:-8,f:-.8}],
-['match','매칭','상대가 주는 만큼 비슷한 힘으로 응답하는 일이에요.','저울의 양쪽이 같은 높이에 있는 느낌','상대보다 늘 세게 잡기','한 사람이 힘을 천천히 바꾸고 다른 사람이 따라가기',{d:1.9,l:-5,r:5,f:.6}]]],
-['힘의 흐름',[
-['stretch','스트레치','멀어지면서 텐션이 점점 늘어나는 구간이에요. 다음 동작의 출발 에너지를 모아요.','고무줄이 천천히 팽팽해지는 느낌','팔만 뻗기. 등과 중심이 멀어져야 해요.','락스텝에서 두 박에 걸쳐 천천히 멀어지기',{d:2.25,l:-11,r:11,f:.9}],
-['release','릴리즈','모아 둔 힘을 놓아 움직임으로 바꾸는 순간이에요.','당겨 둔 고무줄을 놓는 순간','놓은 뒤에도 계속 당기기','스트레치 뒤 힘을 놓고 상대가 얼마나 가는지 지켜보기',{d:1.8,l:0,r:-7,m:-1}],
-['momentum','모멘텀','움직이던 몸이 계속 가려는 성질, 즉 운동량이에요. 리드는 이 흐름의 방향을 바꾸거나 흘려보내는 일에 가까워요.','굴러가는 공의 길을 살짝 바꿔 주는 느낌','이미 가고 있는 팔로워를 더 당기기','사이드 패스에서 출발 뒤 손의 힘을 절반으로 줄여 보기',{d:1.7,l:0,r:-9,m:-1.4}],
-['counter','카운터밸런스','서로 반대쪽으로 체중을 보내 둘이 함께 균형을 잡는 상태예요. 회전에서 바깥으로 나가려는 몸을 서로 붙잡아 줘요.','둘 사이에 공동의 무게중심이 생긴 느낌','상체만 젖혀 매달리기. 손을 놓쳐도 스스로 설 수 있어야 해요.','두 손을 잡고 함께 조금 앉아 천천히 돌기',{d:1.7,l:-15,r:15,f:1}],
-['anchor','앵커','패턴 끝에서 체중을 가라앉혀 연결을 다시 확립하는 구간이에요. 주로 웨스트코스트 스윙에서 쓰는 말이고, 린디합에서는 스윙아웃의 7&8이 비슷한 역할을 해요. 다만 한자리에 고정하기보다 계속 움직이는 편이에요.','도착하면서 다음 출발을 준비하는 느낌','제자리에 멈춰 흐름을 끊기','스윙아웃 두 번을 이어 8과 1 사이의 연결을 유지하기',{d:2.1,l:-8,r:8,f:.75,dn:1}]]],
-['음악',[
-['swing','스윙 리듬','한 박을 길고 짧게 나누는 재즈의 리듬이에요. 트리플 스텝의 모양을 결정해요.','라이드 심벌의 “딩, 딩-가-딩”','&를 두 박의 정확히 한가운데에 밟기','아래 음악 구조에서 두 소리를 번갈아 듣기',{b:[2,1,2,1,2,1,2,1]}],
-['phr','프레이즈','보통 여덟 마디, 에잇 네 개로 된 음악의 한 문단이에요.','문장이 끝나고 숨을 쉬는 순간','음악과 상관없이 패턴만 이어가기','에잇을 넷까지 세며 듣고 다음 1에 손뼉 치기',{b:[1,1,1,1]}],
-['brk','브레이크','반주가 멈추거나 한꺼번에 강조되는 순간이에요. 멈추거나 포인트를 주기 좋아요.','모두가 같이 숨을 참는 순간','빈칸을 스텝으로 가득 채우기','위에서 마지막 4박 브레이크를 켜고 멈춰 보기',{b:[1,1,1,1,1,1,0,0]}],
-['call','콜 앤 리스폰스','한 악기가 묻고 다른 악기가 답하는 구조예요. 파트너끼리도 리듬으로 대화할 수 있어요.','질문 하나, 대답 하나','둘이 동시에 말하기','리더가 한 에잇의 리듬을 제안하면 팔로워가 다음 에잇에 답하기',{b:[1,1,1,1],alt:1}]]]];
-const CC=Object.fromEntries(C.flatMap(g=>g[1]).map(c=>[c[0],c]));
-
 // ---- 상태 ----
-const st={p:'sidepass',t:0,snd:true,con:'stretch',seq:['sidepass','underarm','sidepass','tuck','swingout'],len:32,brk:false,bpm2:120,g:innerWidth>900?'all':'base',ns:{},vids:{},loops:{}};
+const st={p:'sidepass',t:0,snd:true,seq:['sidepass','underarm','sidepass','tuck','swingout'],len:32,brk:false,bpm2:120,g:innerWidth>900?'all':'base',ns:{},vids:{},loops:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lindy')||'{}'))}catch{}
-const fixSt=()=>{for(const k of['ns','vids','loops'])if(!st[k]||typeof st[k]!='object')st[k]={};if(!by[st.p])st.p='swingout';if(!CC[st.con])st.con='stretch';st.seq=st.seq.filter(i=>by[i]||i=='hold');for(const p of P)if(p.flex&&[6,8,10,12].includes(st.ns[p.id]))p.n=st.ns[p.id]};fixSt();
+const fixSt=()=>{for(const k of['ns','vids','loops'])if(!st[k]||typeof st[k]!='object')st[k]={};st.len=32;if(!by[st.p])st.p='swingout';st.seq=st.seq.filter(i=>by[i]||i=='hold');for(const p of P)if(p.flex&&[6,8,10,12].includes(st.ns[p.id]))p.n=st.ns[p.id]};fixSt();
 const save=()=>{try{localStorage.setItem('lindy',JSON.stringify({...st,t:0}))}catch{}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
@@ -254,7 +204,7 @@ const BASE={};
 const okUrl=u=>{try{const x=new URL(u);return x.protocol=='https:'&&/^((www|m|music)\.)?youtube\.com$|^youtu\.be$/.test(x.hostname)&&(x.pathname.length>1)?x.href:''}catch{return''}};
 const vurl=p=>okUrl(vids[p.id]?.url)||(p.v?yt(p.v):'https://www.youtube.com/results?search_query='+encodeURIComponent('린디합 '+p.nm));
 const vidOf=u=>{const x=okUrl(u);if(!x)return'';const y=new URL(x),m=(y.searchParams.get('v')||y.pathname.match(/(?:^\/|\/(?:shorts|embed|live)\/)([\w-]{11})$/)?.[1]||'');return/^[\w-]{11}$/.test(m)?m:''};
-let extra=null; // 개념 사전에서 연 영상 {id,title}
+let extra=null; // 패턴이 아닌 영상 {id,title}
 function video(fill){const p=by[st.p],v=okUrl(vids[p.id]?.url)&&vids[p.id];$('vid').href=vurl(p);$('vid').textContent=v||p.v?'유튜브에서 열기':'유튜브에서 찾기';extra=null;sync();
  $('vx').disabled=!v;if(fill){$('vu').value=v?v.url:'';$('vn').value=v?v.note||'':'';$('vm').textContent=''}}
 
@@ -297,11 +247,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('button')?.datase
  else if(d.sk){if(ready)yp.seekTo(Math.max(0,yp.getCurrentTime()+ +d.sk),true)}
  else if(d.retry){cover('<p>영상을 준비하고 있어요.</p>');boot()}
  else if(d.vid){stop();want=true;look(d.vid);extra=null;video();save();if(innerWidth<=900)$('info').scrollIntoView()}
- else if(d.cv){stop();want=true;extra={id:CV[d.cv],title:'트리플 스텝과 바운스'};sync();$('info').scrollIntoView()}});
+ else if(d.cv){stop();want=true;extra={id:CV[d.cv],title:'트리플 스텝(바운스)'};sync();if(innerWidth<=900)$('info').scrollIntoView()}});
 
 // ---- 패턴 설명 ----
 let lastC=-1;
-const btn=(id,t,x='')=>`<button data-con="${id}" ${x}>${t}</button>`;
+
 function pattern(){const p=by[st.p];lastC=-1;
  const lab=(S,k)=>S.filter(e=>Math.floor(e[0])==k).map(e=>{const s=e[1]=='L'?'왼':'오';return/k/.test(e[2]||'')?`(${s})`:s}).join('')||'·',PS=steps(p),FS=p.same?PS:flip(PS),cs=p.c||Array.from({length:p.n},()=>['',0]);
  $('ttl').innerHTML=`<h3>${p.nm}</h3>${p.al?`<p>${p.al}라고도 불러요.</p>`:''}<p>${p.from?`${p.n}카운트, ${p.from.map(x=>POS[x]).join(' 또는 ')}에서 ${ro(p.to)} 끝나요.`:`${p.n}카운트로 넣어 두었어요.`}</p>${p.flex?`<div class="row" style="margin-top:8px"><span>영상의 카운트에 맞추기</span>${[6,8,10,12].map(n=>`<button data-cn="${n}" aria-pressed="${n==p.n}">${n}</button>`).join('')}</div>`:''}`;
@@ -309,7 +259,7 @@ function pattern(){const p=by[st.p];lastC=-1;
  $('meta').innerHTML=p.flex?'':`<p style="margin-bottom:10px"><b>흔한 실수</b> ${p.bad}</p><p><b>이어 하기 좋은 패턴</b> ${p.nx.map(i=>i==p.id?'한 번 더':by[i].nm).join(', ')}</p>`;video(1);show()}
 function show(){const p=by[st.p],k=mod(Math.floor(st.t+1e-6),p.n);if(k==lastC)return;lastC=k;const c=p.c?.[k];
  [...$('strip').children].forEach((b,i)=>b.classList.toggle('on',i==k));
- $('now').innerHTML=!c?`<h4>${k+1}카운트</h4><p>${p.ds||''} 카운트별 힘과 설명은 아직 없어요. 발은 ${p.n==6||p.n==8?p.n+'카운트 기본 리듬을 적어 둔 것이니':'비워 두었으니'} 영상에서 확인해 주세요.</p>`:`<h4>${k+1}. ${c[0]}</h4><p>${c[2]}</p><div class="row" style="margin-top:10px">${c[3].map(i=>btn(i,CC[i][1])).join('')}</div>`}
+ $('now').innerHTML=!c?`<h4>${k+1}카운트</h4><p>${p.ds||''} 카운트별 힘과 설명은 아직 없어요. 발은 ${p.n==6||p.n==8?p.n+'카운트 기본 리듬을 적어 둔 것이니':'비워 두었으니'} 영상에서 확인해 주세요.</p>`:`<h4>${k+1}. ${c[0]}</h4><p>${c[2]}</p>`}
 const look=(id,n=0)=>{const ch=st.p!=id;st.p=id;st.t=n;ch?pattern():show();if(!ch&&extra&&!run){extra=null;video()}};
 
 // ---- 소리와 재생 ----
@@ -319,8 +269,8 @@ function hit(at,ty,f=200,g=.3){if(!ac)return;const w=ac.currentTime+Math.max(0,a
  if(ty=='hat'){const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;o=ac.createBufferSource();o.buffer=b;const h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=f;o.connect(h);h.connect(G);len=.11}
  else{o=ac.createOscillator();o.type=ty;o.frequency.value=f;o.connect(G);len=ty=='triangle'?.38:.07}
  G.gain.setValueAtTime(g,w);G.gain.exponentialRampToValueAtTime(.001,w+len);o.start(w);o.stop(w+len+.02)}
-const R32=[0,9,2,7,0,9,2,7],R48=[0,0,0,0,5,5,0,0,7,5,0,0];
-function beat(b,at,sp,ph){const rs=ph&&st.len==48?R48:R32,len=ph?st.len:32,m=mod(b,len);
+const R32=[0,9,2,7,0,9,2,7];
+function beat(b,at,sp,ph){const rs=R32,len=32,m=mod(b,len);
  if(ph&&st.brk&&m>=len-4){if(m==len-4)hit(at,'triangle',131,.5);return}
  const bar=Math.floor(m/4)%rs.length,q=m%4,r=rs[bar],minor=r==9||r==2,n=r+[0,minor?3:4,7,9][q];
  hit(at,'triangle',65.4*2**(n/12)*(n>9?.5:1),.5);hit(at,'hat',7000,q%2?.2:.1);if(q%2)hit(at+sp*A,'hat',8000,.08);
@@ -335,50 +285,31 @@ function start(kind){stop();try{yp?.pauseVideo?.()}catch{}audio();const ph=kind=
 const tempo=v=>{if(run){run.b0=run.pos;run.t0=now();run.bpm=v}};
 $('play').onclick=()=>run?.kind=='pattern'?stop():start('pattern');
 $('bpm').oninput=e=>{st.bpm2=+e.target.value;$('bpmo').textContent=st.bpm2;tempo(st.bpm2);save()};
-for(const[id,g]of[['even',.5],['swing',A]])$(id).onclick=()=>{stop();audio();for(let i=0;i<8;i++){hit(.05+i*.5,'hat',6000,.3);hit(.05+(i+g)*.5,'hat',8000,.2)}};
 document.addEventListener('visibilitychange',()=>document.hidden&&run&&stop());
-
-// ---- 개념 사전 ----
-function man(x,lean,dir,c,dn,hand){const y=dn?12:0,r=`rotate(${lean} ${x} 176)`;return`<g transform="${r}" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${x} ${70+y}V${118+y}M${x} ${118+y}L${x+dir*13} ${148+y/2}L${x-5} 176M${x} ${118+y}L${x-dir*12+3} ${148+y/2}L${x-dir*16} 176"/><circle cx="${x+dir*3}" cy="${44+y}" r="10" fill="${c}"/></g>`}
-function fig(c){const g=c[6];
- if(g.b){const T=g.b.reduce((a,b)=>a+(b||1),0);let x=30;return`<svg id="fig" viewBox="0 0 500 200" role="img" aria-label="${c[1]} 리듬 그림">`+g.b.map((b,i)=>{const w=440*(b||1)/T,s=`<rect x="${x+2}" y="${g.alt&&i%2?104:62}" width="${w-4}" height="${g.alt?42:76}" rx="8" fill="${b?(g.alt?i%2:c[0]=='swing'?i%2:0)?'var(--foll)':'var(--lead)':'none'}" stroke="var(--sub)" stroke-width="${b?0:2}" stroke-dasharray="6 6"/><text x="${x+w/2}" y="168" text-anchor="middle" font-size="15" fill="var(--ink)">${c[0]=='triple'?['3','&amp;','4'][i]:c[0]=='swing'?(i%2?'&amp;':i/2+1):c[0]=='call'?(i%2?'대답':'질문'):c[0]=='phr'?'에잇 '+(i+1):b?i+1:'쉼'}</text>`;x+=w;return s}).join('')+'</svg>'}
- const D=g.d*78,x1=250-D/2,x2=250+D/2,sh=(x,l)=>x+Math.sin(l*Math.PI/180)*98,a=sh(x1,g.l||0),b=sh(x2,g.r||0),f=g.f||0,col=f<0?'var(--co)':f>0?'var(--st)':'var(--sub)',n=Math.abs(f)*62;
- const ar=(x,y,l,c)=>{const s=Math.sign(l);return`<path d="M${x} ${y}h${l}m${-s*11} -9l${s*11} 9l${-s*11} 9" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`};
- return`<svg id="fig" viewBox="0 0 500 200" role="img" aria-label="${c[1]}을 옆에서 본 그림"><path d="M40 184H460" stroke="var(--line)" stroke-width="4"/>${man(x1,g.l||0,1,'light-dark(#1c3f94,#8fabff)',g.dn)}${man(x2,g.r||0,-1,'light-dark(#b5124f,#ff8db5)',g.dn)}<path d="M${a} 84Q${(a+b)/2} ${f>.4?84:f<0?70:100} ${b} 84" stroke="${col}" stroke-width="8" stroke-linecap="round" fill="none"/>`
- +(f>0?ar(a-32,84,-n,col)+ar(b+32,84,n,col):f<0?ar(a-32-n,84,n,col)+ar(b+32+n,84,-n,col):'')+(g.m?ar(b+100,120,g.m*50,'var(--foll)'):'')
- +(g.dn?`<path d="M${x1-52} 96v44m-9 -11l9 11l9 -11M${x2+52} 96v44m-9 -11l9 11l9 -11" fill="none" stroke="var(--hot)" stroke-width="5" stroke-linecap="round"/>`:'')+'</svg>'}
-function list(){const q=$('q').value.trim();const h=C.map(([g,cs])=>{const m=cs.filter(c=>!q||(c[1]+c[2]).includes(q));return m.length?`<h3>${g}</h3><div class="row">${m.map(c=>btn(c[0],c[1],`aria-pressed="${c[0]==st.con}"`)).join('')}</div>`:''}).join('');$('cl').innerHTML=h||'<p style="margin-top:14px">맞는 개념이 없어요. 다른 말로 찾아보세요.</p>'}
-function concept(){const c=CC[st.con];list();
- const u=P.map(p=>[p,(p.c||[]).map((x,i)=>x[3].includes(c[0])?i:-1).filter(i=>i>=0)]).filter(x=>x[1].length);
- $('one').innerHTML=`<h3>${c[1]}</h3>${fig(c)}<p>${c[2]}</p>${CV[c[0]]?`<button class="go" style="justify-self:start" data-cv="${c[0]}">트리플 스텝과 바운스 영상 보기</button>`:''}<dl><dt>느낌</dt><dd>${c[3]}</dd><dt>흔한 실수</dt><dd>${c[4]}</dd><dt>연습</dt><dd>${c[5]}</dd></dl>`+(u.length?`<div id="uses"><h4 style="margin:0">이 개념이 두드러지는 카운트</h4>${u.map(([p,k])=>`<div><b>${p.nm}</b>${k.map(i=>`<button data-go="${p.id}" data-at="${i}" aria-label="${p.nm} ${i+1}카운트 보기">${i+1}</button>`).join('')}</div>`).join('')}</div>`:`<p><a href="#phrase" style="color:var(--hot)">프레이즈 만들기에서 써 보기</a></p>`)}
-$('q').oninput=list;
 
 // ---- 프레이즈 연습기 ----
 let sel=-1,hist=[],exi=0;
 const HOLD={nm:'2박 채우기',n:2,col:'#5d4a48'},mv=i=>by[i]||HOLD,sum=()=>st.seq.reduce((a,i)=>a+mv(i).n,0);
-const EX={32:[['swingout','swingout','circle','swingout'],['basic8','circle','soout','texas'],['sugar','sidepass','underarm','tuck','soin'],['sidepass','underarm','sidepass','tuck','swingout'],['circle','sidech','sidech','swingout'],['basic6','tuck','sidepass','underarm','tuck','hold']],48:[['swingout','sidepass','tuck','swingout','underarm','sidepass','swingout'],['circle','sidech','sidech','swingout','swingout','swingout'],['basic6','tuck','sidepass','underarm','tuck','sidepass','underarm','tuck']]};
+const EX={32:[['swingout','swingout','circle','swingout'],['basic8','circle','soout','texas'],['sugar','sidepass','underarm','tuck','soin'],['sidepass','underarm','sidepass','tuck','swingout'],['circle','sidech','sidech','swingout'],['basic6','tuck','sidepass','underarm','tuck','hold']]};
 const push=()=>{hist.push([...st.seq]);if(hist.length>50)hist.shift()};
 function phrase(){const T=st.len;while(sum()>T)st.seq.pop();const used=sum();
- $('l32').setAttribute('aria-pressed',T==32);$('l48').setAttribute('aria-pressed',T==48);$('brk').setAttribute('aria-pressed',st.brk);
+ $('brk').setAttribute('aria-pressed',st.brk);
  $('tabs').innerHTML=GR.map(([i,t])=>`<button data-g="${i}" aria-pressed="${st.g==i}">${t}</button>`).join('');
- $('bank').innerHTML=[...P.filter(p=>st.g=='all'||p.g==st.g).map(p=>[p.id,p]),['hold',HOLD]].map(([i,p])=>`<div><button data-add="${i}"><s style="background:${p.col}"></s><span>${p.nm} <small>${p.n}박</small></span></button>${by[i]?`<button class="v" data-vid="${i}" aria-label="${p.nm} 영상 보기">영상</button>`:''}</div>`).join('');
+ $('bank').innerHTML=(/all|base/.test(st.g)?`<div><button data-cv="triple"><s style="background:#7a6a70"></s><span>트리플 스텝(바운스)</span></button><button class="v" data-cv="triple" aria-label="트리플 스텝 영상 보기">영상</button></div>`:'')+[...P.filter(p=>st.g=='all'||p.g==st.g).map(p=>[p.id,p]),['hold',HOLD]].map(([i,p])=>`<div><button data-add="${i}"><s style="background:${p.col}"></s><span>${p.nm} <small>${p.n}박</small></span></button>${by[i]?`<button class="v" data-vid="${i}" aria-label="${p.nm} 영상 보기">영상</button>`:''}</div>`).join('');
  const rows=Array.from({length:T/8},(_,r)=>Array.from({length:8},(_,c)=>`<i style="grid-column:${c+1}">${c+1}</i>`).join(''));let b=0;
  st.seq.forEach((id,k)=>{const m=mv(id);let left=m.n,first=1;while(left){const r=b>>3,c=b%8,w=Math.min(left,8-c);rows[r]+=`<button data-k="${k}" class="${k==sel?'sel':''}" style="--c:${m.col};background:${m.col};grid-column:${c+1}/span ${w}" ${first?'':'tabindex="-1"'} aria-label="${m.nm} ${first?'':'이어짐'}">${first||w>2?(w<2?'':m.nm)+(first?'':' 이어짐'):''}</button>`;b+=w;left-=w;first=0}});
  $('grid').innerHTML=rows.map(r=>`<div class="eight">${r}</div>`).join('');
- const rest=T-used;if(run?.kind!='phrase')$('say').textContent=rest?`${rest}박 남았어요`:`${T}박을 딱 채웠어요`;
+ const rest=T-used;if(run?.kind!='phrase')$('say').textContent=rest?`${rest}박 남았어요`:'';
  const h=[];st.seq.forEach((id,i)=>{const p=by[id],q=by[st.seq.slice(0,i).filter(x=>x!='hold').pop()];if(!p?.from||!q?.to)return;const e=q.to=='side'?['side','closed']:[q.to];if(!e.some(x=>p.from.includes(x)))h.push(`${q.nm} 다음의 ${p.nm}: ${POS[q.to]}에서 ${p.from.map((x,j)=>j<p.from.length-1?POS[x]:ro(x)).join(' 또는 ')} 바꾸는 연결 동작이 필요해요.`)});
- if(rest==2)h.push('2박은 “2박 채우기”로 메우거나, 8카운트 하나를 6카운트로 바꿔 다시 짜 보세요.');
- else if(rest==4)h.push('4박은 “2박 채우기” 두 번으로 멈춤이나 재즈 스텝을 넣어 보세요.');
- const n6=st.seq.filter(i=>mv(i).n==6).length;if(!rest&&!h.length)h.push(n6?`6카운트 ${n6}개가 들어 있어 패턴 시작이 에잇의 1과 어긋나는 곳이 있어요. 음악의 1을 놓치지 않고 들어 보세요.`:'모든 패턴이 에잇의 1에서 시작해요. 안정적이라 처음 연습하기 좋아요.');
  $('hint').innerHTML=[...new Set(h)].join('<br>');
  $('undo').disabled=!hist.length;$('del').disabled=sel<0;$('left').disabled=sel<1;$('right').disabled=sel<0||sel>=st.seq.length-1;$('clr').disabled=$('pp').disabled=!st.seq.length;save()}
 let hb=-1;
 function head(t){const b=Math.floor(t);if(b==hb&&document.querySelector('.eight u'))return;hb=b;document.querySelectorAll('.eight u').forEach(e=>e.remove());const u=document.createElement('u');u.style.gridColumn=b%8+1;$('grid').children[b>>3]?.append(u);
  let k=0,s=0;while(k<st.seq.length&&s+mv(st.seq[k]).n<=b)s+=mv(st.seq[k++]).n; const id=st.seq[k],nx=st.seq[k+1];$('say').textContent=id?`${mv(id).nm} ${b-s+1}${nx?', 다음은 '+mv(nx).nm:''}`:'빈 박, 펄스만 유지하세요';if(by[id])look(id,b-s)}
 const edit=f=>{if(run?.kind=='phrase')stop();push();f();phrase()};
-$('l32').onclick=()=>edit(()=>{st.len=32;sel=-1;while(sum()>32)st.seq.pop()});$('l48').onclick=()=>edit(()=>{st.len=48});
-$('ex').onclick=()=>edit(()=>{const e=EX[st.len];exi=(exi+1)%e.length;st.seq=[...e[exi]];sel=-1});
-$('undo').onclick=()=>{stop();st.seq=hist.pop()||[];while(sum()>st.len)st.len=48;sel=-1;phrase()};
+
+$('ex').onclick=()=>edit(()=>{const e=EX[st.len];exi=(exi+1)%e.length;st.seq=[...e[exi]];sel=-1;look(st.seq[0]);video()});
+$('undo').onclick=()=>{stop();st.seq=hist.pop()||[];sel=-1;phrase()};
 $('del').onclick=()=>edit(()=>{st.seq.splice(sel,1);sel=-1});$('clr').onclick=()=>edit(()=>{st.seq=[];sel=-1});
 const move=d=>edit(()=>{const s=st.seq;[s[sel],s[sel+d]]=[s[sel+d],s[sel]];sel+=d});$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);
 $('brk').onclick=()=>{st.brk=!st.brk;$('brk').setAttribute('aria-pressed',st.brk);save()};
@@ -387,19 +318,17 @@ $('pp').onclick=()=>{if(run?.kind=='phrase'){stop();phrase()}else start('phrase'
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.n){stop();st.t=+d.n;show()}
- else if(d.con){const inList=b.closest('#concepts');st.con=d.con;if(!inList)$('q').value='';concept();save();if(!inList){stop();$('concepts').scrollIntoView()}else if(innerWidth<=760)$('one').scrollIntoView()}
- else if(d.go){stop();look(d.go,+d.at);save();$('info').scrollIntoView()}
  else if(d.add){if(run)stop();const m=mv(d.add),rep=sel>=0,free=st.len-sum()+(rep?mv(st.seq[sel]).n:0);if(by[d.add])look(d.add);
   if(m.n<=free)edit(()=>{if(rep){st.seq[sel]=d.add}else st.seq.push(d.add)});else{phrase();$('say').textContent=free?`${m.nm}: ${m.n}박이 필요한데 ${free}박만 비어 있어요`:'가득 찼어요. 바꿀 패턴을 칸에서 먼저 골라 주세요'}}
  else if(d.g){st.g=d.g;const w=run;phrase();if(w)hb=-1}
  else if(d.cn){stop();const id=st.p,n=+d.cn,old=st.seq.length;by[id].n=st.ns[id]=n;st.t=0;pattern();phrase();if(st.seq.length<old)$('say').textContent='카운트가 늘어 끝의 패턴을 뺐어요';
   save()}
  else if(d.k){const k=+d.k;if(run?.kind=='phrase')stop();sel=sel==k?-1:k;if(sel>=0&&by[st.seq[k]])look(st.seq[k]);phrase()}});
-const all=()=>{$('bpm').value=$('bpmo').textContent=st.bpm2;pattern();concept();phrase()};all();
+const all=()=>{$('bpm').value=$('bpmo').textContent=st.bpm2;pattern();phrase()};all();
 for(const i of['vu','vn'])$(i).onfocus=()=>run&&stop();
 const vm=t=>$('vm').textContent=t;
 $('vf').onsubmit=e=>{e.preventDefault();const id=st.p,url=okUrl($('vu').value.trim()),note=$('vn').value.trim();if(!url||!vidOf(url))return vm('유튜브 영상 주소를 넣어 주세요. 재생목록이 아니라 영상 하나의 주소여야 해요.');vids[id]={url,note};save();video();vm('저장했어요.')};
 $('vx').onclick=()=>{delete vids[st.p];save();video(1);vm('처음 링크로 돌아갔어요.')};
 $('out').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'lindy',...st,t:0},null,1)],{type:'application/json'}));a.download='lindy-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
-$('in').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!='lindy'||!Array.isArray(d.seq))throw 0;stop();for(const k in st)if(k in d&&typeof d[k]==typeof st[k])st[k]=d[k];fixSt();if(![32,48].includes(st.len))st.len=32;vids=st.vids;cur='';hist=[];sel=-1;all();$('bm').textContent='불러왔어요.'}catch{$('bm').textContent='이 사이트에서 저장한 파일이 아니에요.'}e.target.value=''};
+$('in').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!='lindy'||!Array.isArray(d.seq))throw 0;stop();for(const k in st)if(k in d&&typeof d[k]==typeof st[k])st[k]=d[k];fixSt();vids=st.vids;cur='';hist=[];sel=-1;all();$('bm').textContent='불러왔어요.'}catch{$('bm').textContent='이 사이트에서 저장한 파일이 아니에요.'}e.target.value=''};
 }</script></body></html>
