@@ -394,7 +394,7 @@ document.addEventListener('visibilitychange',()=>document.hidden&&run&&stop());
 // ---- 프레이즈 연습기 ----
 let sel=-1,hist=[];
 const HOLD={nm:'2박 채우기',n:2,col:'#5d4a48'},mv=i=>by[i]||HOLD,sum=()=>st.seq.reduce((a,i)=>a+mv(i).n,0);
-const EX=[['swingout','swingout','circle','swingout'],['sidepass','underarm','sidepass','tuck','swingout'],['circle','sidech','sidech','swingout'],['basic6','tuck','sidepass','underarm','tuck','hold'],['sugar','sidepass','underarm','tuck','soin'],['basic8','circle','soout','texas']];
+const EX=[['swingout','swingout','swingout', 'circle'],['sidepass','underarm','sidepass','tuck','swingout'],['circle','sidech','sidech','swingout'],['basic6','tuck','sidepass','underarm','tuck','hold'],['sugar','sidepass','underarm','tuck','soin'],['basic8','circle','soout','texas']];
 const push=()=>{hist.push([...st.seq]);if(hist.length>50)hist.shift()};
 // 공유 패턴: 승인된 것만 받아 옴. 데이터는 [[동작, 박], ...]
 let shared=[];
