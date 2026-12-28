@@ -241,7 +241,6 @@ const by=Object.fromEntries(P.map(p=>[p.id,p]));
 const EX=[
 {q:['swingout','swingout','swingout','circle'],src:'캘리포니아 루틴',memo:'리듬 핫 샷츠가 정리한 버전의 첫 번째 프레이즈예요.'},
 {q:['swingout','swingout','circle','tuck','hold'],src:'프랭키 매닝 〈린디 코러스〉',memo:'메인 1~4번째 에잇이에요. 원래의 턱 앤 더블 턴은 턱턴과 2박 채우기로 바꿨어요.'},
-{q:['sidech','sidech','sidech','texas'],src:'프랭키 매닝 〈린디 코러스〉',memo:'메인 5~8번째 에잇이에요.'},
 ['sidepass','underarm','sidepass','tuck','swingout'],
 ['circle','sidech','sidech','swingout'],
 ['basic6','tuck','sidepass','underarm','tuck','hold'],
@@ -499,7 +498,7 @@ addEventListener('click',e=>{if(noClick){noClick=false;e.stopPropagation();e.pre
 addEventListener('keydown',e=>{if(e.key=='Escape'&&dg)drop(false);const k=document.activeElement?.dataset?.k;if(k==null||st.mode=='phrase'||!/^(Delete|Backspace|ArrowLeft|ArrowRight)$/.test(e.key))return;e.preventDefault();sel=+k;if(e.key[0]!='A')return $('del').onclick();const d=e.key=='ArrowLeft'?-1:1;if(sel+d<0||sel+d>=st.seq.length)return;move(d);document.querySelector(`.eight [data-k="${sel}"]`)?.focus()});
 
 const all=()=>{$('bpm').value=$('bpmo').textContent=st.bpm2;pattern();phrase()};all();
-const route=()=>{mode({'#lab':'lab','#share':'lab','#moves':'moves'}[location.hash]||'phrase');if(st.mode=='phrase'&&!st.by&&at()<0)pick(0)};addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+const route=()=>{mode({'#lab':'lab','#share':'lab','#moves':'moves','#phrase':'phrase'}[location.hash]||'moves');if(st.mode=='phrase'&&!st.by&&at()<0)pick(0)};addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 $('sn').value=st.me.n;$('sc').value=st.me.c;
 for(const[i,k]of[['sn','n'],['sc','c']])$(i).oninput=e=>{st.me[k]=e.target.value;save();$('se').textContent=''};
 const se=t=>$('se').textContent=t,ro2=()=>st.seq.map(i=>mv(i).nm).join(' → ');
