@@ -186,7 +186,7 @@ const P=[
  ['최대 컴프레션',-.9,'서로 같은 힘으로 받쳐요. 이 압력이 회전의 재료예요.'],
  ['풀려나며 회전',-.1,'누르던 힘을 놓으면 팔로워가 오른쪽으로 돌며 나가요.'],
  ['받아내기',.65,'회전이 끝나면 손을 다시 잡고 스트레치로 이어가요.']]},
-{id:'sidech',g:'ch',v:'',nm:'나란히 찰스턴',n:8,col:'#1c3f94',from:['side','closed'],to:'side',S:CH,
+{id:'sidech',g:'ch',v:'xqcm0rWmwY8',nm:'기본 찰스턴',n:8,col:'#1c3f94',from:['side','closed'],to:'side',S:CH,
  bad:'다리를 높이 차려고 상체를 세우기. 무릎을 풀고 낮게 차세요.',nx:['sidech','swingout','circle'],c:[
  ['뒤로 락',.3,'나란히 서서 바깥쪽 발을 뒤로 디뎌요.'],
  ['앞발로',.1,'안쪽 발로 체중을 되돌려요.'],
@@ -196,7 +196,10 @@ const P=[
  ['무릎 접기',.05,'발을 바로 내리지 않고 무릎을 접어 기다려요. 펄스는 계속돼요.'],
  ['뒤로 킥',.15,'같은 발을 뒤로 보내고 상체는 살짝 앞에 둬요.'],
  ['디디기',.1,'안쪽 발에 체중을 싣고 처음으로 돌아가요.']]},
-{id:'tandem',g:'ch',v:'',nm:'탠덤 찰스턴',n:8,col:'#0c4d50',from:['tandem'],to:'tandem',S:CH,same:1,
+{id:'ch20',g:'ch',v:'jFzryR0zkJE',nm:'20년대 찰스턴',n:8,col:'#5a3f8c',ds:'1920년대에 유행한 찰스턴이에요. 8박씩 이어서 쓰면 돼요.',S:[],flex:1},
+{id:'promch',g:'ch',v:'6Iyn8i7MYIM',nm:'프로미네이드 찰스턴',n:8,col:'#1f6a5c',ds:'나란히 앞으로 나아가며 하는 찰스턴이에요. 8박씩 이어서 쓰면 돼요.',S:[],flex:1},
+{id:'handch',g:'ch',v:'dPBNEiEtmVE',nm:'핸드 투 핸드 찰스턴',n:8,col:'#7a3560',ds:'손을 번갈아 잡으며 차는 찰스턴이에요. 8박씩 이어서 쓰면 돼요.',S:[],flex:1},
+{id:'tandem',g:'ch',v:'8l9U8OMrY5s',nm:'탠덤 찰스턴',n:8,col:'#0c4d50',from:['tandem'],to:'tandem',S:CH,same:1,
  bad:'팔을 뻣뻣하게 펴기. 손은 가볍게 잡고 간격은 몸으로 맞추세요.',nx:['tandem'],c:[
  ['뒤로 락',.35,'앞뒤로 서서 둘 다 왼발을 뒤로 디뎌요.'],
  ['앞발로',.1,'오른발로 체중을 되돌려요.'],
@@ -230,7 +233,7 @@ P.push(
 ['sweet','turn','o5je2IzQ2Vs','스윗하트',6,'#a02c6a','둘이 같은 방향을 보며 두 손을 잡는 자세로 이어지는 동작이에요.'],
 ['cuddle','turn','-0eJYdKI68M','커들',6,'#8c3a5e','팔로워가 팔 안으로 감겨 들어와 나란히 서는 동작이에요.'],
 ['hammer','turn','rLsZhi6C1Wk','해머락',6,'#4b4f63','팔로워의 한 팔이 등 뒤로 가는 자세를 만드는 동작이에요. 등 뒤의 손은 허리 높이에 가볍게 두고, 불편하면 바로 놓으세요.'],
-['pan','turn','Ff7EDk7gBIo','팬 ',4,'#7a3f12'],
+['pan','turn','Ff7EDk7gBIo','팬',4,'#7a3f12'],
 ['amspin','turn','-gmdLVHoJTI','아메리칸 스핀',8,'#2d5a9e','손을 맞대고 누른 힘으로 팔로워가 혼자 도는 동작이에요.'],
 ['barrel','turn','rLUkb32R0gc','배럴 롤',6,'#1f6480'],['block','turn','OacIISOT4hc','블락 턴',6,'#35608f'],['yoyo','turn','Gwd7m3fsKEY','요요',8,'#1f7468'],['shpop','turn','vOHsE275QCQ','숄더 팝',6,'#6a4a32'],['tuck2','turn','4gMdF0TcFZM','턱 턴 투 턴',6,'#94500f']
 ].map(([id,g,v,nm,n,col,ds,from,to])=>({id,g,v,nm,n,col,ds,from,to,flex:1})));
@@ -281,7 +284,8 @@ function video(){const p=by[st.p];$('vid').href=vurl(p);$('vid').textContent=vsr
 // ---- 유튜브 플레이어: 속도와 구간 반복은 영상별로 기억 ----
 let yp=null,ready=false,cur='',want=false,rate=1,timer;
 // 영상별 기본 반복 구간. 직접 바꾼 구간(st.loops)이 있으면 그쪽을 먼저 씀
-const DEF={'hF8Gv3KTww4':['1:24','1:28'],'Ff7EDk7gBIo':['0:45','0:57'], '-gmdLVHoJTI':['0:30','0:36'],'B8_zhldNvpA':['7:50','8:20'], 'DOoDLffgomg':['5:22','5:51'], 'Br8ZReAgcL0':['3:13','3:27'], 'HMHr6lPH1eY':['4:46','5:15'],
+const DEF={'xqcm0rWmwY8':['1:01','1:10'], 'jFzryR0zkJE':['0:33','0:44'], '6Iyn8i7MYIM':['0:40','0:54'], 'dPBNEiEtmVE':['0:36','0:55'], '8l9U8OMrY5s':['1:07','1:20'],
+'hF8Gv3KTww4':['1:24','1:28'],'Ff7EDk7gBIo':['0:45','0:57'], '-gmdLVHoJTI':['0:30','0:36'],'B8_zhldNvpA':['7:50','8:20'], 'DOoDLffgomg':['5:22','5:51'], 'Br8ZReAgcL0':['3:13','3:27'], 'HMHr6lPH1eY':['4:46','5:15'],
 '7BpyrLWTsYM':['5:59','6:28'], 'mvolWP_nlGk':['6:14','6:39'], 'oMWmRNvQ1BU':['4:12','4:36'], 'BCpX2Ib6_MY':['4:14','4:43'],
 'XYp-LCnqPWs':['6:14','6:43'], 'OacIISOT4hc':['3:52','4:19'], 'rAnoZqTRIe0':['4:54','5:20'], 'Gwd7m3fsKEY':['1:53','2:22'],
 'o5je2IzQ2Vs':['4:25','4:55'], 'JWACUfASyZo':['5:09','5:38'], 'vcXoAZCOW2Q':['3:21','3:50'], '-0eJYdKI68M':['4:03','4:31'],
@@ -329,7 +333,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('button')?.datase
 // ---- 동작 설명 ----
 let lastC=-1;
 // 동작별 한 줄 설명
-const DS={swingout:'만나서 함께 돌고 다시 멀어지는 린디합의 대표 동작이에요.',circle:'붙은 채로 함께 한 바퀴 도는 동작이에요.',basic6:'락스텝 하나와 트리플 두 번으로 된 기본 리듬이에요.',basic8:'트리플 사이에 두 걸음이 들어가는 기본 리듬이에요.',sidepass:'팔로워가 리더의 옆을 지나 자리를 바꿔요.',underarm:'팔로워가 들린 손 아래로 돌며 지나가요.',tuck:'서로 누른 힘으로 팔로워가 돌며 나가요.',sugar:'앞에서 만나 서로 누른 뒤 제자리로 돌아가요.',soout:'나가면서 팔로워가 오른쪽으로 도는 스윙아웃이에요.',soin:'나가면서 팔로워가 왼쪽으로 도는 스윙아웃이에요.',sofree:'나갈 때 손을 놓고 팔로워가 혼자 도는 스윙아웃이에요.',texas:'등 뒤에서 손을 바꿔 잡고 돌려 내보내는 스윙아웃이에요.',sidech:'나란히 서서 함께 차는 찰스턴이에요.',tandem:'앞뒤로 서서 같은 발로 차는 찰스턴이에요.'};
+const DS={swingout:'만나서 함께 돌고 다시 멀어지는 린디합의 대표 동작이에요.',circle:'붙은 채로 함께 한 바퀴 도는 동작이에요.',basic6:'락스텝 하나와 트리플 두 번으로 된 기본 리듬이에요.',basic8:'트리플 사이에 두 걸음이 들어가는 기본 리듬이에요.',sidepass:'팔로워가 리더의 옆을 지나 자리를 바꿔요.',underarm:'팔로워가 들린 손 아래로 돌며 지나가요.',tuck:'서로 누른 힘으로 팔로워가 돌며 나가요.',sugar:'앞에서 만나 서로 누른 뒤 제자리로 돌아가요.',soout:'나가면서 팔로워가 오른쪽으로 도는 스윙아웃이에요.',soin:'나가면서 팔로워가 왼쪽으로 도는 스윙아웃이에요.',sofree:'나갈 때 손을 놓고 팔로워가 혼자 도는 스윙아웃이에요.',texas:'등 뒤에서 손을 바꿔 잡고 돌려 내보내는 스윙아웃이에요.',sidech:'나란히 서서 함께 차는 찰스턴이에요. 8박이 한 번이고, 원하는 만큼 이어서 쓰면 돼요.',tandem:'앞뒤로 서서 같은 발로 차는 찰스턴이에요.'};
 
 function pattern(){const p=by[st.p];lastC=-1;
  const lab=(S,k)=>S.filter(e=>Math.floor(e[0])==k).map(e=>{const s=e[1]=='L'?'왼':'오';return/k/.test(e[2]||'')?`(${s})`:s}).join('')||'·',PS=steps(p),FS=p.same?PS:flip(PS),cs=p.c||Array.from({length:p.n},()=>['',0]);
@@ -340,7 +344,7 @@ function pattern(){const p=by[st.p];lastC=-1;
  $('meta').innerHTML=!p.c?'':`<p style="margin-bottom:10px"><b>흔한 실수</b> ${p.bad}</p><p><b>이어 하기 좋은 동작</b> ${p.nx.map(i=>i==p.id?'한 번 더':by[i].nm).join(', ')}</p>`;video();show()}
 function show(){const p=by[st.p],k=mod(Math.floor(st.t+1e-6),p.n);if(k==lastC)return;lastC=k;const c=p.c?.[k];
  [...$('strip').children].forEach((b,i)=>b.classList.toggle('on',i==k));
- $('now').innerHTML=!c?`<h4>${k+1}카운트</h4><p>카운트별 힘과 설명은 아직 없어요. 발은 ${p.n==6||p.n==8?p.n+'카운트 기본 리듬을 적어 둔 것이니':'비워 두었으니'} 영상에서 확인해 주세요.</p>`:`<h4>${k+1}. ${c[0]}</h4><p>${c[2]}</p>`}
+ $('now').innerHTML=!c?`<h4>${k+1}카운트</h4><p>카운트별 힘과 설명은 아직 없어요. 발은 ${steps(p).length?p.n+'카운트 기본 리듬을 적어 둔 것이니':'비워 두었으니'} 영상에서 확인해 주세요.</p>`:`<h4>${k+1}. ${c[0]}</h4><p>${c[2]}</p>`}
 const look=(id,n=0)=>{const ch=st.p!=id;st.p=id;st.t=n;ch?pattern():show();if(!ch&&extra&&!run)pattern()};
 
 // ---- 소리와 재생 ----
