@@ -143,7 +143,7 @@ const P=[
  ['릴리즈',.2,'리더의 오른팔이 열리고 팔로워가 왔던 방향으로 나가요.'],
  ['감속',.5,'트리플로 속도를 줄여요. 팔이 아니라 등과 중심이 멀어지게 하세요.'],
  ['다시 스트레치',.8,'몸을 가라앉히며 연결을 새로 채워요. 다음 1카운트의 연료가 돼요.']]},
-{id:'circle',g:'base',v:'DOoDLffgomg',nm:'린디 서클',n:8,col:'#8a4b00',from:['open','closed'],to:'closed',S:S8,
+{id:'circle',g:'base',v:'DOoDLffgomg',nm:'8카운트 서클',n:8,col:'#8a4b00',from:['open','closed'],to:'closed',S:S8,
  bad:'원을 크게 걷기. 둘 사이의 가운데 점을 함께 돈다고 생각하세요.',nx:['swingout','basic6','sidech'],c:[
  ['살짝 열기',.45,'클로즈드를 유지한 채 락스텝으로 작은 스트레치를 만들어요.'],
  ['회전 시작',.25,'돌아오는 체중을 시계 방향 회전으로 보내요.'],
@@ -222,13 +222,15 @@ P.push(
 {...SW,id:'sofree',v:'0EOkby2B7NY',nm:'프리 스핀 스윙아웃',col:'#b03a1a',bad:'손을 놓으며 힘껏 밀기. 팔로워가 자기 축을 지킬 만큼만 보내세요.',c:so({6:['손을 놓고 회전',0,'리더가 손을 놓고 팔로워가 혼자 돌며 나가요.'],7:['각자 균형',0,'연결이 없는 동안 각자 자기 축과 펄스를 지켜요.'],8:['다시 잡기',.6,'손을 다시 찾아 부드럽게 텐션을 채워요.']})},
 {...SW,id:'texas',v:'rhwSgEeipSc',nm:'텍사스 토미',col:'#6e1a10',bad:'등 뒤의 팔을 당기거나 높이 들기. 어깨를 다칠 수 있으니 손을 낮게 두고, 걸리면 바로 놓으세요.',c:so({4:['등 뒤에서 손 바꾸기',.3,'팔로워의 등 뒤에서 리더가 손을 바꿔 잡아요. 손은 허리 높이에 가볍게 둬요.'],5:['방향 열기',.3,'당기지 않고 팔로워가 나갈 길을 열어요.'],6:['회전하며 나가기',.15,'등 뒤로 감긴 팔이 풀리는 방향으로 팔로워가 돌며 나가요.']})},
 // flex: 카운트를 영상에서 확인해 고칠 수 있는 동작
-...[['sendout','base','BCpX2Ib6_MY','센드 아웃',8,'#4a5d23','클로즈드에서 팔로워를 오픈으로 내보내는 연결 동작이에요.',['closed'],'open'],
+...[['sendout','base','BCpX2Ib6_MY','샌드 아웃',8,'#4a5d23','클로즈드에서 팔로워를 오픈으로 내보내는 연결 동작이에요.',['closed'],'open'],
 ['swingin','base','XYp-LCnqPWs','스윙 인',8,'#2f6b3c','오픈에서 팔로워를 클로즈드로 데려오는 연결 동작이에요.',['open'],'closed'],
 ['inroll','turn','JWACUfASyZo','인사이드 롤',6,'#5146a8','팔로워가 안쪽, 보통 왼쪽으로 도는 턴이에요.'],
 ['shehe','turn','vcXoAZCOW2Q','쉬 고즈 히 고즈',6,'#77358c','팔로워가 먼저 돌고 이어서 리더가 도는 동작이에요.'],
 ['sweet','turn','o5je2IzQ2Vs','스윗하트',6,'#a02c6a','둘이 같은 방향을 보며 두 손을 잡는 자세로 이어지는 동작이에요.'],
 ['cuddle','turn','-0eJYdKI68M','커들',6,'#8c3a5e','팔로워가 팔 안으로 감겨 들어와 나란히 서는 동작이에요.'],
 ['hammer','turn','rLsZhi6C1Wk','해머락',6,'#4b4f63','팔로워의 한 팔이 등 뒤로 가는 자세를 만드는 동작이에요. 등 뒤의 손은 허리 높이에 가볍게 두고, 불편하면 바로 놓으세요.'],
+['pan','turn','Ff7EDk7gBIo','팬',2,'#7a3f12'],
+['amspin','turn','-gmdLVHoJTI','아메리칸 스핀',8,'#2d5a9e','손을 맞대고 누른 힘으로 팔로워가 혼자 도는 동작이에요.'],
 ['barrel','turn','rLUkb32R0gc','배럴 롤',6,'#1f6480'],['block','turn','OacIISOT4hc','블락 턴',6,'#35608f'],['yoyo','turn','Gwd7m3fsKEY','요요',8,'#1f7468'],['shpop','turn','vOHsE275QCQ','숄더 팝',6,'#6a4a32'],['tuck2','turn','4gMdF0TcFZM','턱 턴 투 턴',6,'#94500f']
 ].map(([id,g,v,nm,n,col,ds,from,to])=>({id,g,v,nm,n,col,ds,from,to,flex:1})));
 const GR=[['all','전체'],['base','기초와 연결'],['turn','패스와 턴'],['swing','스윙아웃'],['ch','찰스턴'],['my','내 동작']],CV={triple:'xeWwXxzvFNk'},yt=v=>'https://www.youtube.com/watch?v='+v;
@@ -261,7 +263,7 @@ function reg(){for(let i=P.length;i--;)if(P[i].cus)delete by[P.splice(i,1)[0].id
  for(const id in st.cus){const c=st.cus[id],nm=clean(c?.nm);if(!/^c[a-z0-9]+$/.test(id)||!nm||!CN.includes(c.n)){delete st.cus[id];continue}P.unshift(by[id]={id,g:'my',nm,n:c.n,url:okUrl(c.url),col:hue(nm),cus:1,ds:'직접 만든 임시 동작이에요. 이 브라우저에만 저장돼 있어요.'})}
  if(Array.isArray(st.by?.d))st.by.d.forEach(guest)}
 const guest=x=>{if(x[0]!='c')return x[0];const nm=clean(x[2]),id=`x:${x[1]}:${nm}`;by[id]={id,nm,n:x[1],col:hue(nm),guest:1,ds:'공유해 주신 분이 직접 만든 동작이에요.'};return id};
-const counts=()=>{const d=st.mode=='phrase'&&st.by?.d?Object.fromEntries(st.by.d):null;for(const p of P)if(p.flex){const n=st.mode=='phrase'?d?.[p.id]:st.ns[p.id];p.n=[6,8,10,12].includes(n)?n:N0[p.id]}};
+const counts=()=>{const d=st.mode=='phrase'&&st.by?.d?Object.fromEntries(st.by.d):null;for(const p of P)if(p.flex){const n=st.mode=='phrase'?d?.[p.id]:st.ns[p.id];p.n=CN.includes(n)?n:N0[p.id]}};
 // 예전의 '패턴 실험실'과 '패턴 공유하기'에 있던 패턴을 하나로 합침 (실험실 것이 있으면 그쪽을 남김)
 if(st.seqs&&typeof st.seqs=='object'){if(st.mode=='share'){st.seqs.share=st.seq;st.seq=st.seqs.lab?.length?st.seqs.lab:st.seqs.share;st.mode='lab'}else if(st.mode!='lab'&&!st.seqs.lab?.length&&st.seqs.share?.length)st.seqs.lab=st.seqs.share;else if(st.mode=='lab'&&!st.seq.length&&st.seqs.share?.length)st.seq=st.seqs.share;delete st.seqs.share}
 const fixSt=()=>{for(const k of['ns','vids','loops','cus'])if(!st[k]||typeof st[k]!='object')st[k]={};reg();st.len=32;for(const k in st.loops){const l=st.loops[k];if(!l||l.a==null&&l.b==null&&!l.on)delete st.loops[k]}if(!by[st.p])st.p='swingout';st.seq=st.seq.filter(i=>by[i]||i=='hold');if(!st.seqs||typeof st.seqs!='object')st.seqs={};if(st.mode=='phrase'&&!st.seq.length)st.seq=[...BASIC];if(!st.me)st.me={n:'',c:''};counts()};fixSt();
@@ -278,7 +280,7 @@ function video(){const p=by[st.p];$('vid').href=vurl(p);$('vid').textContent=vsr
 // ---- 유튜브 플레이어: 속도와 구간 반복은 영상별로 기억 ----
 let yp=null,ready=false,cur='',want=false,rate=1,timer;
 // 영상별 기본 반복 구간. 직접 바꾼 구간(st.loops)이 있으면 그쪽을 먼저 씀
-const DEF={'B8_zhldNvpA':['7:50','8:20'], 'DOoDLffgomg':['5:22','5:51'], 'Br8ZReAgcL0':['3:13','3:27'], 'HMHr6lPH1eY':['4:46','5:15'],
+const DEF={'Ff7EDk7gBIo':['0:45','0:57'], '-gmdLVHoJTI':['0:30','0:36'],'B8_zhldNvpA':['7:50','8:20'], 'DOoDLffgomg':['5:22','5:51'], 'Br8ZReAgcL0':['3:13','3:27'], 'HMHr6lPH1eY':['4:46','5:15'],
 '7BpyrLWTsYM':['5:59','6:28'], 'mvolWP_nlGk':['6:14','6:39'], 'oMWmRNvQ1BU':['4:12','4:36'], 'BCpX2Ib6_MY':['4:14','4:43'],
 'XYp-LCnqPWs':['6:14','6:43'], 'OacIISOT4hc':['3:52','4:19'], 'rAnoZqTRIe0':['4:54','5:20'], 'Gwd7m3fsKEY':['1:53','2:22'],
 'o5je2IzQ2Vs':['4:25','4:55'], 'JWACUfASyZo':['5:09','5:38'], 'vcXoAZCOW2Q':['3:21','3:50'], '-0eJYdKI68M':['4:03','4:31'],
@@ -331,7 +333,7 @@ const DS={swingout:'만나서 함께 돌고 다시 멀어지는 린디합의 대
 function pattern(){const p=by[st.p];lastC=-1;
  const lab=(S,k)=>S.filter(e=>Math.floor(e[0])==k).map(e=>{const s=e[1]=='L'?'왼':'오';return/k/.test(e[2]||'')?`(${s})`:s}).join('')||'·',PS=steps(p),FS=p.same?PS:flip(PS),cs=p.c||Array.from({length:p.n},()=>['',0]);
  $('ttl').innerHTML=`<h3>${p.nm}<small>${p.n}카운트</small></h3>${p.cus?'<div class="row ed" style="margin-top:8px"><button data-ce="1">동작 수정</button><button data-cz="1">목록에서 삭제</button><button data-ca="1">정식 추가 요청</button></div>':''}`;
- $('dt').innerHTML=[p.ds||DS[p.id],p.al&&p.al+'라고도 불러요.',p.from&&`${p.from.map(x=>POS[x]).join(' 또는 ')}에서 시작해 ${ro(p.to)} 끝나요.`].filter(Boolean).map(t=>`<p>${t}</p>`).join('')+(p.flex?`<div class="row ed" style="margin-top:8px"><span>영상의 카운트에 맞추기</span>${[6,8,10,12].map(n=>`<button data-cn="${n}" aria-pressed="${n==p.n}">${n}</button>`).join('')}</div>`:'');
+ $('dt').innerHTML=[p.ds||DS[p.id],p.al&&p.al+'라고도 불러요.',p.from&&`${p.from.map(x=>POS[x]).join(' 또는 ')}에서 시작해 ${ro(p.to)} 끝나요.`].filter(Boolean).map(t=>`<p>${t}</p>`).join('')+(p.flex?`<div class="row ed" style="margin-top:8px"><span>영상의 카운트에 맞추기</span>${CN.map(n=>`<button data-cn="${n}" aria-pressed="${n==p.n}">${n}</button>`).join('')}</div>`:'');
  $('desc').classList.toggle('bare',!!(p.cus||p.guest));
  $('strip').innerHTML=cs.map((c,i)=>{const h=Math.abs(c[1])*50;return`<button data-n="${i}" aria-label="${i+1}카운트 ${c[0]}"><b>${i+1}</b><span class="bar"><i style="height:${h}%;${c[1]>=0?'bottom:50%;background:var(--st)':'top:50%;background:var(--co)'}"></i></span><span class="L">${lab(PS,i)}</span><span class="F">${lab(FS,i)}</span></button>`}).join('');
  $('meta').innerHTML=!p.c?'':`<p style="margin-bottom:10px"><b>흔한 실수</b> ${p.bad}</p><p><b>이어 하기 좋은 동작</b> ${p.nx.map(i=>i==p.id?'한 번 더':by[i].nm).join(', ')}</p>`;video();show()}
@@ -408,7 +410,7 @@ const HOLD={nm:'2박 채우기',n:2,col:'#5d4a48'},mv=i=>by[i]||HOLD,sum=()=>st.
 const push=()=>{hist.push([...st.seq]);if(hist.length>50)hist.shift()};
 // 공유 패턴: 승인된 것만 받아 옴. 데이터는 [[동작, 박], ...]
 let shared=[];
-const okSeq=d=>Array.isArray(d)&&d.length&&d.length<=16&&d.every(x=>Array.isArray(x)&&(x[0]=='c'?clean(x[2])&&CN.includes(x[1]):x[0]=='hold'?x[1]==2:by[x[0]]&&(by[x[0]].flex?[6,8,10,12].includes(x[1]):N0[x[0]]==x[1])))&&d.reduce((a,x)=>a+x[1],0)==32;
+const okSeq=d=>Array.isArray(d)&&d.length&&d.length<=16&&d.every(x=>Array.isArray(x)&&(x[0]=='c'?clean(x[2])&&CN.includes(x[1]):x[0]=='hold'?x[1]==2:by[x[0]]&&(by[x[0]].flex?CN.includes(x[1]):N0[x[0]]==x[1])))&&d.reduce((a,x)=>a+x[1],0)==32;
 // 번호: 기본 예시가 앞, 공유 패턴은 받은 순서대로 뒤에 붙음
 const list=()=>[...EX,...shared],same=(a,b)=>a&&b&&a.nick==b.nick&&JSON.stringify(a.d)==JSON.stringify(b.d);
 const at=()=>list().findIndex(x=>st.by?x.d&&same(x,st.by):x.q&&x.q.join()==st.seq.join());
