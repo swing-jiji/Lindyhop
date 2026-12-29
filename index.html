@@ -143,7 +143,7 @@ const P=[
  ['릴리즈',.2,'리더의 오른팔이 열리고 팔로워가 왔던 방향으로 나가요.'],
  ['감속',.5,'트리플로 속도를 줄여요. 팔이 아니라 등과 중심이 멀어지게 하세요.'],
  ['다시 스트레치',.8,'몸을 가라앉히며 연결을 새로 채워요. 다음 1카운트의 연료가 돼요.']]},
-{id:'circle',g:'base',v:'DOoDLffgomg',nm:'8카운트 서클',n:8,col:'#8a4b00',from:['open','closed'],to:'closed',S:S8,
+{id:'circle',g:'swing',v:'DOoDLffgomg',nm:'서클 (8카운트)',n:8,col:'#8a4b00',from:['open','closed'],to:'closed',S:S8,
  bad:'원을 크게 걷기. 둘 사이의 가운데 점을 함께 돈다고 생각하세요.',nx:['swingout','basic6','sidech'],c:[
  ['살짝 열기',.45,'클로즈드를 유지한 채 락스텝으로 작은 스트레치를 만들어요.'],
  ['회전 시작',.25,'돌아오는 체중을 시계 방향 회전으로 보내요.'],
@@ -229,11 +229,11 @@ P.push(
 ['sweet','turn','o5je2IzQ2Vs','스윗하트',6,'#a02c6a','둘이 같은 방향을 보며 두 손을 잡는 자세로 이어지는 동작이에요.'],
 ['cuddle','turn','-0eJYdKI68M','커들',6,'#8c3a5e','팔로워가 팔 안으로 감겨 들어와 나란히 서는 동작이에요.'],
 ['hammer','turn','rLsZhi6C1Wk','해머락',6,'#4b4f63','팔로워의 한 팔이 등 뒤로 가는 자세를 만드는 동작이에요. 등 뒤의 손은 허리 높이에 가볍게 두고, 불편하면 바로 놓으세요.'],
-['pan','turn','Ff7EDk7gBIo','팬',2,'#7a3f12'],
+['pan','turn','Ff7EDk7gBIo','팬 ',4,'#7a3f12'],
 ['amspin','turn','-gmdLVHoJTI','아메리칸 스핀',8,'#2d5a9e','손을 맞대고 누른 힘으로 팔로워가 혼자 도는 동작이에요.'],
 ['barrel','turn','rLUkb32R0gc','배럴 롤',6,'#1f6480'],['block','turn','OacIISOT4hc','블락 턴',6,'#35608f'],['yoyo','turn','Gwd7m3fsKEY','요요',8,'#1f7468'],['shpop','turn','vOHsE275QCQ','숄더 팝',6,'#6a4a32'],['tuck2','turn','4gMdF0TcFZM','턱 턴 투 턴',6,'#94500f']
 ].map(([id,g,v,nm,n,col,ds,from,to])=>({id,g,v,nm,n,col,ds,from,to,flex:1})));
-const GR=[['all','전체'],['base','기초와 연결'],['turn','패스와 턴'],['swing','스윙아웃'],['ch','찰스턴'],['my','내 동작']],CV={triple:'xeWwXxzvFNk'},yt=v=>'https://www.youtube.com/watch?v='+v;
+const GR=[['all','전체'],['base','기초와 연결'],['turn','패스와 턴'],['swing','스윙아웃과 서클'],['ch','찰스턴'],['my','내 동작']],CV={triple:'xeWwXxzvFNk'},yt=v=>'https://www.youtube.com/watch?v='+v;
 P.sort((a,b)=>GR.findIndex(g=>g[0]==a.g)-GR.findIndex(g=>g[0]==b.g));
 const steps=p=>p.S||(p.cus||p.guest?[]:p.n==6?S6:p.n==8?S8:[]);
 const ro=x=>POS[x]+(x=='open'||x=='tandem'?'으로':'로');
